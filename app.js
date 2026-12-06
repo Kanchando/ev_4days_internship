@@ -27,7 +27,7 @@
   const searchQuickTags = document.getElementById('search-quick-tags');
 
   let currentTab = 'agenda';
-  let dayFilter = 'all';
+  let dayFilter = '1';
   let docDayFilter = 'all';
 
   // ルーティング
@@ -61,18 +61,36 @@
   window.addEventListener('hashchange', route);
 
   // =========================================================================
-  // タブ①：全日程レジュメ
+  // タブ①：全日程レジュメ（カレンダー形式）
   // =========================================================================
-  function renderAgenda() {
+  function renderAgenda(options = {}) {
     topbarTitle.textContent = '全日程レジュメ';
 
     const visibleDays = dayFilter === 'all'
       ? DATA.schedule
       : DATA.schedule.filter(d => String(d.day) === String(dayFilter));
 
+    // 2026年12月6日(日)〜12月19日(土)の2週間カレンダーを構築
+    const dayByDate = {};
+    DATA.schedule.forEach(d => {
+      if (d.day_of_month) {
+        dayByDate[d.day_of_month] = d;
+      }
+    });
+    const calendarDates = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+    const weekdays = [
+      { label: '日', cls: 'sun' },
+      { label: '月', cls: '' },
+      { label: '火', cls: '' },
+      { label: '水', cls: '' },
+      { label: '木', cls: '' },
+      { label: '金', cls: '' },
+      { label: '土', cls: 'sat' }
+    ];
+
     let html = `
       <!-- 概要ヒーローカード（コンパクト版） -->
-      <div class="study-hero" style="padding: 16px 18px; margin-bottom: 16px;">
+      <div class="study-hero" style="padding: 16px 18px; margin-bottom: 14px;">
         <div class="study-hero-meta" style="margin-bottom: 6px;">
           <span class="study-badge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -84,169 +102,160 @@
         </h1>
       </div>
 
-      <!-- 4日間のプログラム（「：」以下を改行＆薄めカラー表示） -->
-      <section class="puzzles-section" style="margin-bottom: 20px;">
-        <div class="section-head" style="margin-bottom: 8px;">
-          <h2 class="section-title" style="font-size: 17px;">4日間のプログラム</h2>
-        </div>
-        <div class="puzzles-grid" style="gap: 8px;">
-          ${DATA.schedule.map(d => {
-            const parts = d.title.split('：');
-            const mainTitle = parts[0] || d.title;
-            const subTitle = parts.slice(1).join('：');
-            return `
-              <div class="puzzle-visual-card" data-jump-day="${d.day}" style="padding: 12px 14px; align-items: center;">
-                <div class="puzzle-icon-wrap day${d.day}" style="width: 42px; height: 42px; border-radius: 12px;">
-                  <span style="font-size: 9px; opacity: 0.85;">DAY</span>
-                  <span style="font-size: 15px;">${d.day}</span>
+      <!-- 2026年12月 プログラムカレンダー -->
+      <section class="cal-section" aria-label="2026年12月 プログラムカレンダー">
+        <div class="cal-card">
+          <div class="cal-header">
+            <div class="cal-month-wrap">
+              <h2 class="cal-month-title">2026年12月</h2>
+              <span class="cal-month-sub">プログラムカレンダー</span>
+            </div>
+            <button type="button" class="cal-toggle-all-btn ${dayFilter === 'all' ? 'active' : ''}" id="cal-toggle-all-btn">
+              ${dayFilter === 'all' ? '✓ 全4日間を表示中' : '全4日間をまとめて見る'}
+            </button>
+          </div>
+
+          <div class="cal-weekdays">
+            ${weekdays.map(w => `<div class="cal-weekday ${w.cls}">${w.label}</div>`).join('')}
+          </div>
+
+          <div class="cal-grid">
+            ${calendarDates.map((dateNum, idx) => {
+              const colIdx = idx % 7;
+              const colClass = colIdx === 0 ? 'sun-col' : (colIdx === 6 ? 'sat-col' : '');
+              const ev = dayByDate[dateNum];
+              if (ev) {
+                const isSelected = String(dayFilter) === String(ev.day);
+                const labels = ev.cal_label || [];
+                return `
+                  <button type="button"
+                          class="cal-cell event-day ${isSelected ? 'active' : ''}"
+                          data-cal-day="${ev.day}"
+                          aria-pressed="${isSelected ? 'true' : 'false'}"
+                          aria-label="12月${dateNum}日 ${escapeHtml(ev.title)}">
+                    <span class="cal-day-num">${dateNum}</span>
+                    <span class="cal-day-label">
+                      ${labels.map(l => `<span>${escapeHtml(l)}</span>`).join('')}
+                    </span>
+                  </button>
+                `;
+              }
+              return `
+                <div class="cal-cell ${colClass}" aria-hidden="true">
+                  <span class="cal-day-num">${dateNum}</span>
                 </div>
-                <div class="puzzle-content">
-                  <div class="puzzle-card-head" style="margin-bottom: 0; align-items: center;">
-                    <div class="puzzle-title" style="font-size: 13.5px; font-weight: 800; color: var(--ink);">
-                      ${escapeHtml(d.date)}｜${escapeHtml(mainTitle)}
-                    </div>
-                    <span class="puzzle-badge">${escapeHtml(d.hours)}</span>
-                  </div>
-                  ${subTitle ? `
-                    <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 3px; line-height: 1.4;">
-                      ${escapeHtml(subTitle)}
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
+
+          <div class="cal-hint">
+            👆 8・10・15・17日をタップすると、その日のプログラム詳細が表示されます
+          </div>
         </div>
       </section>
 
-      <!-- 集合場所・会場マップ一覧（六本木オフィス・HIVE SHIBUYA・創志荘） -->
-      ${DATA.site.venues && DATA.site.venues.length > 0 ? `
-        <section class="puzzles-section" style="margin-bottom: 20px;">
-          <div class="section-head" style="margin-bottom: 8px;">
-            <h2 class="section-title" style="font-size: 17px;">📍 集合場所・会場マップ</h2>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            ${DATA.site.venues.map(vn => `
-              <div class="study-section-card" id="${escapeHtml(vn.id)}" style="margin-bottom: 0; padding: 13px 15px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-                  <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
-                    <span style="font-family: var(--serif); font-size: 15px; font-weight: 800; color: var(--ink);">
-                      ${escapeHtml(vn.name)}
-                    </span>
-                    <span style="font-size: 11.5px; font-weight: 800; color: #FFFFFF; background: var(--ev-grad); padding: 2px 9px; border-radius: 999px;">
-                      ${escapeHtml(vn.floor)}
-                    </span>
-                    <span style="font-size: 11px; font-weight: 700; color: var(--ev-blue); background: var(--soft); padding: 2px 8px; border-radius: 999px;">
-                      ${escapeHtml(vn.days_badge)}
-                    </span>
-                  </div>
-                  <a href="${escapeHtml(vn.map_url)}" target="_blank" rel="noopener noreferrer"
-                     style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--ev-blue); background: var(--soft); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; text-decoration: none;">
-                    📍 Googleマップで開く ↗
-                  </a>
-                </div>
-                <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px;">
-                  ${escapeHtml(vn.address)}
-                </div>
-                <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--line); height: 165px; background: var(--soft);">
-                  <iframe src="${escapeHtml(vn.map_embed_url)}" style="width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+      <!-- 選択された日程（または全4日間）のタイムテーブル詳細カード -->
+      <div id="agenda-day-details">
+        ${visibleDays.map(day => {
+          const dParts = day.title.split('：');
+          const dMain = dParts[0] || day.title;
+          const dSub = dParts.slice(1).join('：');
+          const currentIdx = DATA.schedule.findIndex(s => s.day === day.day);
+          const prevDay = currentIdx > 0 ? DATA.schedule[currentIdx - 1] : null;
+          const nextDay = currentIdx < DATA.schedule.length - 1 ? DATA.schedule[currentIdx + 1] : null;
+          return `
+            <article class="study-section-card ${options.animate ? 'day-detail-pop' : ''}" id="day-card-${day.day}">
+              <div class="study-step-header">
+                <span class="study-step-tag">${escapeHtml(day.day_code)}｜${escapeHtml(day.date)}</span>
+                <span class="study-step-time">⏰ ${escapeHtml(day.hours)}</span>
               </div>
-            `).join('')}
-          </div>
-        </section>
-      ` : ''}
 
-      <!-- 日程絞り込みピル -->
-      <div class="filter-pills-bar">
-        <button type="button" class="filter-pill-btn ${dayFilter === 'all' ? 'active' : ''}" data-day-filter="all">全4日間を表示</button>
-        ${DATA.schedule.map(d => `
-          <button type="button" class="filter-pill-btn ${String(dayFilter) === String(d.day) ? 'active' : ''}" data-day-filter="${d.day}">
-            ${escapeHtml(d.day_code)}｜${escapeHtml(d.date.replace(/（.*）/, ''))}
-          </button>
-        `).join('')}
-      </div>
+              <h2 style="font-family: var(--serif); font-size: 17.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; line-height: 1.4;">
+                ${escapeHtml(dMain)}
+                ${dSub ? `<span style="display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px;">${escapeHtml(dSub)}</span>` : ''}
+              </h2>
 
-      <!-- 各Dayのタイムテーブルセクションカード -->
-      ${visibleDays.map(day => {
-        const dParts = day.title.split('：');
-        const dMain = dParts[0] || day.title;
-        const dSub = dParts.slice(1).join('：');
-        return `
-          <article class="study-section-card" id="day-card-${day.day}">
-            <div class="study-step-header">
-              <span class="study-step-tag">${escapeHtml(day.day_code)}｜${escapeHtml(day.date)}</span>
-              <span class="study-step-time">⏰ ${escapeHtml(day.hours)}</span>
-            </div>
-
-            <h2 style="font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 4px; line-height: 1.4;">
-              ${escapeHtml(dMain)}
-              ${dSub ? `<span style="display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px;">${escapeHtml(dSub)}</span>` : ''}
-            </h2>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-              <div style="font-size: 12px; font-weight: 700; color: var(--ev-cyan);">
-                📍 ${escapeHtml(day.location)}
-              </div>
+              <!-- 集合場所・会場（タップでGoogleマップを開く） -->
               ${day.map_links && day.map_links.length > 0 ? `
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  ${day.map_links.map(ml => `
-                    <a href="${escapeHtml(ml.url)}" target="_blank" rel="noopener noreferrer"
-                       style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--ev-blue); background: var(--soft); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; text-decoration: none;">
-                      🗺️ ${escapeHtml(ml.label)} Map ↗
-                    </a>
-                  `).join('')}
+                <div class="venue-links-row">
+                  <span class="venue-links-label">集合・会場</span>
+                  <div class="venue-links-list">
+                    ${day.map_links.map((ml, mIdx) => `
+                      ${mIdx > 0 ? '<span class="venue-arrow">→</span>' : ''}
+                      <a href="${escapeHtml(ml.url)}" target="_blank" rel="noopener noreferrer" class="venue-map-chip">
+                        <span>📍</span>
+                        <span>${escapeHtml(ml.label)}</span>
+                        <span class="venue-ext">↗</span>
+                      </a>
+                    `).join('')}
+                  </div>
                 </div>
               ` : ''}
-            </div>
 
-            <!-- タイムライン -->
-            <div class="timeline">
-              ${day.timeline.map((slot) => {
-                const linkedDoc = slot.doc_id ? DATA.workshops.find(w => w.id === slot.doc_id) : null;
-                const directUrl = linkedDoc ? (linkedDoc.file_url || linkedDoc.embed_url || '') : '';
-                return `
-                  <div class="timeline-item ${slot.highlight ? 'featured' : ''}">
-                    <div class="timeline-node"></div>
-                    <div class="detail-block" style="${slot.doc_id ? 'cursor: pointer;' : 'cursor: default;'}" ${slot.doc_id ? `data-goto-doc="${escapeHtml(slot.doc_id)}"` : ''}>
-                      <div class="detail-block-meta">
-                        <span class="detail-block-time">${escapeHtml(slot.time)}</span>
-                        ${slot.tag ? `<span class="detail-block-tag">${escapeHtml(slot.tag)}</span>` : ''}
+              <!-- タイムライン -->
+              <div class="timeline">
+                ${day.timeline.map((slot) => {
+                  const linkedDoc = slot.doc_id ? DATA.workshops.find(w => w.id === slot.doc_id) : null;
+                  const directUrl = linkedDoc ? (linkedDoc.file_url || linkedDoc.embed_url || '') : '';
+                  return `
+                    <div class="timeline-item ${slot.highlight ? 'featured' : ''}">
+                      <div class="timeline-node"></div>
+                      <div class="detail-block" style="${slot.doc_id ? 'cursor: pointer;' : 'cursor: default;'}" ${slot.doc_id ? `data-goto-doc="${escapeHtml(slot.doc_id)}"` : ''}>
+                        <div class="detail-block-meta">
+                          <span class="detail-block-time">${escapeHtml(slot.time)}</span>
+                          ${slot.tag ? `<span class="detail-block-tag">${escapeHtml(slot.tag)}</span>` : ''}
+                        </div>
+                        <div class="detail-block-title">${escapeHtml(slot.title)}</div>
+                        ${slot.image_url ? `
+                          <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(slot.image_url)}" data-zoom-alt="${escapeHtml(slot.title)}" style="margin: 10px 0;">
+                            <img src="${escapeHtml(slot.image_url)}" alt="${escapeHtml(slot.title)}" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                            <span class="zoomable-img-badge">🔍 クリックして拡大</span>
+                          </div>
+                        ` : ''}
+                        ${slot.details && slot.details.length > 0 ? `
+                          <ul class="detail-block-summary-list" style="margin-bottom: 0;">
+                            ${slot.details.map(det => `<li>${escapeHtml(det)}</li>`).join('')}
+                          </ul>
+                        ` : ''}
+                        ${slot.doc_id ? `
+                          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;">
+                            <button type="button" data-goto-doc="${escapeHtml(slot.doc_id)}"
+                                    style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--ev-blue); background: #FFFFFF; border: 1px solid rgba(0, 149, 217, 0.35); padding: 4px 11px; border-radius: 999px; box-shadow: 0 2px 6px rgba(11, 78, 162, 0.06);">
+                              📄 資料を見る →
+                            </button>
+                            ${directUrl ? `
+                              <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer"
+                                 onclick="event.stopPropagation();"
+                                 style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ev-cyan); background: rgba(0, 149, 217, 0.08); padding: 4px 10px; border-radius: 999px;">
+                                別タブで開く ↗
+                              </a>
+                            ` : ''}
+                          </div>
+                        ` : ''}
                       </div>
-                      <div class="detail-block-title">${escapeHtml(slot.title)}</div>
-                      ${slot.image_url ? `
-                        <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(slot.image_url)}" data-zoom-alt="${escapeHtml(slot.title)}" style="margin: 10px 0;">
-                          <img src="${escapeHtml(slot.image_url)}" alt="${escapeHtml(slot.title)}" style="width: 100%; height: auto; display: block; border-radius: 8px;">
-                          <span class="zoomable-img-badge">🔍 クリックして拡大</span>
-                        </div>
-                      ` : ''}
-                      ${slot.details && slot.details.length > 0 ? `
-                        <ul class="detail-block-summary-list" style="margin-bottom: 0;">
-                          ${slot.details.map(det => `<li>${escapeHtml(det)}</li>`).join('')}
-                        </ul>
-                      ` : ''}
-                      ${slot.doc_id ? `
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;">
-                          <button type="button" data-goto-doc="${escapeHtml(slot.doc_id)}"
-                                  style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--ev-blue); background: #FFFFFF; border: 1px solid rgba(0, 149, 217, 0.35); padding: 4px 11px; border-radius: 999px; box-shadow: 0 2px 6px rgba(11, 78, 162, 0.06);">
-                            📄 資料を見る →
-                          </button>
-                          ${directUrl ? `
-                            <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer"
-                               onclick="event.stopPropagation();"
-                               style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ev-cyan); background: rgba(0, 149, 217, 0.08); padding: 4px 10px; border-radius: 999px;">
-                              別タブで開く ↗
-                            </a>
-                          ` : ''}
-                        </div>
-                      ` : ''}
                     </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </article>
-        `;
-      }).join('')}
+                  `;
+                }).join('')}
+              </div>
+
+              ${dayFilter !== 'all' ? `
+                <div class="day-nav-footer">
+                  ${prevDay ? `
+                    <button type="button" class="day-nav-btn" data-cal-day="${prevDay.day}">
+                      ← 12/${prevDay.day_of_month}（${escapeHtml(prevDay.day_code)}）
+                    </button>
+                  ` : '<span></span>'}
+                  ${nextDay ? `
+                    <button type="button" class="day-nav-btn" data-cal-day="${nextDay.day}">
+                      12/${nextDay.day_of_month}（${escapeHtml(nextDay.day_code)}） →
+                    </button>
+                  ` : '<span></span>'}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('')}
+      </div>
     `;
 
     app.innerHTML = html;
@@ -259,24 +268,34 @@
       });
     });
 
-    // 4日間カードタップでスクロール
-    app.querySelectorAll('[data-jump-day]').forEach(card => {
-      card.addEventListener('click', () => {
-        const dNum = card.getAttribute('data-jump-day');
-        if (dayFilter !== 'all' && String(dayFilter) !== String(dNum)) {
-          dayFilter = 'all';
-          renderAgenda();
-        }
+    // カレンダーの日付（8・10・15・17日）または前後ボタンタップでその日の内容をバーンと表示
+    app.querySelectorAll('[data-cal-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = btn.getAttribute('data-cal-day');
+        dayFilter = String(dNum);
+        renderAgenda({ animate: true });
         setTimeout(() => {
           const el = document.getElementById(`day-card-${dNum}`);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            el.classList.add('target-pulse-highlight');
-            setTimeout(() => el.classList.remove('target-pulse-highlight'), 2200);
+            const rect = el.getBoundingClientRect();
+            const topbarOffset = 68;
+            if (rect.top < topbarOffset || rect.top > window.innerHeight * 0.55) {
+              const targetY = window.scrollY + rect.top - topbarOffset;
+              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+            }
           }
-        }, 60);
+        }, 30);
       });
     });
+
+    // 全4日間まとめて見るトグル
+    const toggleAllBtn = document.getElementById('cal-toggle-all-btn');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        dayFilter = dayFilter === 'all' ? '1' : 'all';
+        renderAgenda({ animate: true });
+      });
+    }
 
     // 座学コマから「資料」タブの該当資料へジャンプ
     app.querySelectorAll('[data-goto-doc]').forEach(el => {
@@ -293,14 +312,6 @@
             setTimeout(() => target.classList.remove('target-pulse-highlight'), 2200);
           }
         }, 80);
-      });
-    });
-
-    // 日程フィルターピル
-    app.querySelectorAll('[data-day-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        dayFilter = btn.getAttribute('data-day-filter');
-        renderAgenda();
       });
     });
   }
@@ -413,7 +424,7 @@
     app.querySelectorAll('[data-back-agenda-day]').forEach(btn => {
       btn.addEventListener('click', () => {
         const dNum = btn.getAttribute('data-back-agenda-day');
-        dayFilter = 'all';
+        dayFilter = String(dNum);
         window.location.hash = '#/agenda';
         setTimeout(() => {
           const el = document.getElementById(`day-card-${dNum}`);
@@ -777,8 +788,15 @@
         const tab = item.getAttribute('data-tab');
         const targetId = item.getAttribute('data-target');
         closeSearchModal();
-        if (tab === 'agenda') dayFilter = 'all';
-        window.location.hash = `#/${tab}`;
+        if (tab === 'agenda') {
+          const m = targetId && targetId.match(/^day-card-(\d+)$/);
+          dayFilter = m ? m[1] : 'all';
+        }
+        if (currentTab === tab) {
+          route();
+        } else {
+          window.location.hash = `#/${tab}`;
+        }
         setTimeout(() => {
           const el = document.getElementById(targetId);
           if (el) {

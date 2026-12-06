@@ -1035,3 +1035,332 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   cursor: pointer;
 }
+
+/* ==========================================================================
+   プログラムカレンダー UI (2026年12月 2週間カレンダー)
+   ========================================================================== */
+.cal-section {
+  margin-bottom: 18px;
+}
+
+.cal-card {
+  background: var(--card);
+  border: 1.5px solid rgba(0, 149, 217, 0.22);
+  border-radius: 20px;
+  padding: 14px 12px 13px;
+  box-shadow: var(--shadow);
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.cal-month-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.cal-month-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.cal-month-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ev-cyan);
+}
+
+.cal-toggle-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ev-blue);
+  background: var(--soft);
+  border: 1.5px solid var(--line);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.cal-toggle-all-btn:hover {
+  border-color: var(--ev-cyan);
+  background: #EBF5FD;
+}
+
+.cal-toggle-all-btn.active {
+  background: var(--ev-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 149, 217, 0.26);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.cal-weekday {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.cal-weekday.sun {
+  color: #D9536F;
+}
+
+.cal-weekday.sat {
+  color: #0284C7;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-cell {
+  min-height: 68px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 2px 6px;
+  background: #F8FBFE;
+  border: 1px solid rgba(11, 78, 162, 0.06);
+  color: #A0B1C4;
+  user-select: none;
+  position: relative;
+}
+
+.cal-cell .cal-day-num {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell.sun-col .cal-day-num {
+  color: rgba(217, 83, 111, 0.45);
+}
+
+.cal-cell.sat-col .cal-day-num {
+  color: rgba(2, 132, 199, 0.48);
+}
+
+/* プログラム開催日（8・10・15・17日） */
+.cal-cell.event-day {
+  background: linear-gradient(180deg, #F0F8FF 0%, #E4F2FD 100%);
+  border: 1.5px solid rgba(0, 149, 217, 0.36);
+  color: var(--ev-blue);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 3px 10px rgba(0, 149, 217, 0.10);
+  padding: 6px 2px 5px;
+  justify-content: center;
+  gap: 3px;
+}
+
+.cal-cell.event-day:hover {
+  transform: translateY(-2px);
+  border-color: var(--ev-cyan);
+  box-shadow: 0 6px 16px rgba(0, 149, 217, 0.22);
+}
+
+.cal-cell.event-day:active {
+  transform: scale(0.95);
+}
+
+.cal-cell.event-day .cal-day-num {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ev-blue);
+}
+
+.cal-day-label {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.18;
+  text-align: center;
+  color: #0369A1;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 選択中（アクティブ）な開催日 */
+.cal-cell.event-day.active {
+  background: var(--ev-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(11, 78, 162, 0.30), 0 0 0 3px rgba(0, 149, 217, 0.22);
+  transform: translateY(-2px) scale(1.03);
+  z-index: 2;
+}
+
+.cal-cell.event-day.active .cal-day-num {
+  color: #FFFFFF;
+}
+
+.cal-cell.event-day.active .cal-day-label {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.cal-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 日付タップ時に詳細がバーンと出てくるアニメーション */
+@keyframes dayPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.day-detail-pop {
+  animation: dayPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   各Day直下の集合場所・会場 Googleマップリンク
+   ========================================================================== */
+.venue-links-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #F4F9FE 0%, #EDF5FC 100%);
+  border: 1px solid rgba(0, 149, 217, 0.18);
+}
+
+.venue-links-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 4px 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.venue-links-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.venue-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ev-blue);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(0, 149, 217, 0.30);
+  padding: 4px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(11, 78, 162, 0.06);
+  transition: all 0.16s ease;
+}
+
+.venue-map-chip:hover {
+  background: var(--ev-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 149, 217, 0.24);
+}
+
+.venue-map-chip .venue-ext {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.venue-arrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ev-cyan);
+}
+
+/* 日程カード下部の前後移動フッター */
+.day-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--soft);
+}
+
+.day-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ev-blue);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  transition: all 0.16s ease;
+}
+
+.day-nav-btn:hover {
+  background: #E4F2FD;
+  border-color: var(--ev-cyan);
+}
+
+@media (min-width: 480px) {
+  .cal-cell {
+    min-height: 76px;
+    padding: 8px 4px;
+  }
+  .cal-cell.event-day .cal-day-num {
+    font-size: 19px;
+  }
+  .cal-day-label {
+    font-size: 10.5px;
+  }
+}

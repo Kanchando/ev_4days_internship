@@ -10,22 +10,22 @@ window.INTERN_DATA = {
     pillars: [
       {
         keyword: "DAY 1｜12/8 (Tue)",
-        title: "座学DAY：VC・スタートアップの歴史とEV",
+        title: "座学：VC・スタートアップの歴史とEV",
         description: "世界と日本のスタートアップ史、村上さん担当のリアルMTG同席、シードVC実務の全体像を習得します。"
       },
       {
         keyword: "DAY 2｜12/10 (Thu)",
-        title: "ロープレ＆DeNAカンファレンスDAY",
+        title: "ロープレ＆DeNAカンファレンス",
         description: "午前は「新規投資面談」「既存投資先支援」の2大ロープレを実施（11:30まで）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」（a16z、南場さん、佐俣アンリさん等登壇）に全員で参加します。"
       },
       {
         keyword: "DAY 3｜12/15 (Tue)",
-        title: "法人設立＆アポ面談同席DAY（HIVE SHIBUYA）",
+        title: "法人設立＆アポ面談同席（HIVE SHIBUYA）",
         description: "HIVE SHIBUYAにて、午前は株式会社の設立基礎（定款・登記）と初期資本政策シミュレーションを実習。午後は14:00〜18:00の大枠で、新規・既存投資先との実際のアポ面談に同席・参加します（詳細は順次確定）。"
       },
       {
         keyword: "DAY 4｜12/17 (Thu)",
-        title: "VC実務＆投資先訪問DAY：創志荘・トレカ・Meltly",
+        title: "VC実務＆投資先訪問：創志荘・トレカ・Meltly",
         description: "LP会議・投資委員会ロープレの後、本郷・創志荘でのロールアップ経営パネル、日本トレカセンター・Meltlyの2社連続訪問と4日間の総括。"
       }
     ],
@@ -74,10 +74,12 @@ window.INTERN_DATA = {
     {
       day: 1,
       day_code: "DAY 1",
+      day_of_month: 8,
+      cal_label: ["座学"],
       date: "12月8日（火）",
       hours: "10:45〜18:00",
       meeting_time: "10:45 六本木オフィス（ビルの5B）集合",
-      title: "座学DAY：VC・スタートアップの歴史とEast Ventures",
+      title: "座学：VC・スタートアップの歴史とEast Ventures",
       theme: "自己紹介・情報収集術と世界・日本のスタートアップ史、シードVC実務の全体像を掴む",
       badge: "座学＆面談同席",
       badge_type: "lecture",
@@ -186,10 +188,12 @@ window.INTERN_DATA = {
     {
       day: 2,
       day_code: "DAY 2",
+      day_of_month: 10,
+      cal_label: ["ロープレ", "DeNA"],
       date: "12月10日（木）",
       hours: "9:00〜17:00（17:30〜懇親会）",
       meeting_time: "9:00 六本木オフィス（ビルの5B）集合",
-      title: "ロープレ＆DeNAカンファレンスDAY：新規投資面談・既存先支援・DeNA Delight Conference",
+      title: "ロープレ＆DeNAカンファレンス：新規投資面談・既存先支援・DeNA Delight Conference",
       theme: "午前は新規投資・既存投資先支援の2大面談ロープレ、午後は「DeNA Delight Conference with Startups」に参加",
       badge: "ロープレ＆DeNAイベント",
       badge_type: "work",
@@ -270,10 +274,12 @@ window.INTERN_DATA = {
     {
       day: 3,
       day_code: "DAY 3",
+      day_of_month: 15,
+      cal_label: ["法人設立", "面談"],
       date: "12月15日（火）",
       hours: "11:00〜18:00",
       meeting_time: "11:00 HIVE SHIBUYA（Magnet 3F＆4F）集合",
-      title: "法人設立実習＆アポ面談同席DAY（HIVE SHIBUYA）",
+      title: "法人設立実習＆アポ面談同席（HIVE SHIBUYA）",
       theme: "午前は法人設立の基礎・初期資本政策シミュレーション実習、午後は新規・既存投資先とのリアルアポ面談に同席",
       badge: "法人設立＆面談参加",
       badge_type: "milestone",
@@ -339,17 +345,21 @@ window.INTERN_DATA = {
     {
       day: 4,
       day_code: "DAY 4",
+      day_of_month: 17,
+      cal_label: ["実務", "訪問"],
       date: "12月17日（木）",
       hours: "9:00〜18:00",
       meeting_time: "9:00 六本木オフィス（ビルの5B）集合",
-      title: "VC実務＆投資先訪問DAY：創志荘イベント・日本トレカセンター・Meltly訪問",
+      title: "VC実務＆投資先訪問：創志荘イベント・日本トレカセンター・Meltly訪問",
       theme: "LP会議・投資委員会ロープレ、創志荘ロールアップ議論、日本トレカセンター＆Meltly訪問と総括",
       badge: "最終日・創志荘＆訪問2社",
       badge_type: "milestone",
       location: "六本木オフィス（ビルの5B）→ 創志荘 → 日本トレカセンター → Meltly → 六本木オフィス",
       map_links: [
         { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" },
-        { label: "創志荘", url: "https://maps.app.goo.gl/sSUiYwFtf453LdzM8" }
+        { label: "創志荘", url: "https://maps.app.goo.gl/sSUiYwFtf453LdzM8" },
+        { label: "日本トレカセンター", url: "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%A4%A7%E4%BC%9D%E9%A6%AC%E7%94%BA13-7+%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%A4%A7%E5%AF%8C%E3%83%93%E3%83%AB" },
+        { label: "Meltly", url: "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E6%9C%AC%E9%83%B72-26-9+NOVEL+WORK+Hongo" }
       ],
       short_desc: "ロープレ③LP会議・④投資委員会 ／ 創志荘パネル ／ 日本トレカセンター・Meltly訪問＆比較総括",
       summary: "LP会議・投資委員会ロープレの後、創志荘イベントと投資先2社（日本トレカセンター・Meltly）を訪問し4日間を総括します。",
