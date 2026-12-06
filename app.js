@@ -195,7 +195,7 @@
               <!-- タイムライン -->
               <div class="timeline">
                 ${day.timeline.map((slot) => {
-                  if (slot.tag === '移動') {
+                  if (slot.tag === '移動' || slot.tag === '休憩') {
                     const noteText = (slot.details && slot.details.length > 0) ? slot.details.join('・') : '';
                     return `
                       <div class="timeline-item compact-slot">
