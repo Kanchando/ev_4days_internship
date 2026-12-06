@@ -16,7 +16,7 @@ window.INTERN_DATA = {
       {
         keyword: "DAY 2｜12/10 (Thu)",
         title: "ロープレ＆DeNAカンファレンス",
-        description: "午前は「新規投資面談」「既存投資先支援」の2大ロープレを実施（11:30まで）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」（a16z、南場さん、佐俣アンリさん等登壇）に全員で参加します。"
+        description: "午前は「新規投資面談」「既存投資先支援」の2大ロープレを実施（11:00まで）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」（a16z、南場さん、佐俣アンリさん等登壇）に全員で参加します。"
       },
       {
         keyword: "DAY 3｜12/15 (Tue)",
@@ -207,38 +207,37 @@ window.INTERN_DATA = {
         { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" },
         { label: "ベルサール新宿南口", url: "https://www.google.com/maps/search/?api=1&query=%E3%83%99%E3%83%AB%E3%82%B5%E3%83%BC%E3%83%AB%E6%96%B0%E5%AE%BF%E5%8D%97%E5%8F%A3" }
       ],
-      short_desc: "ロープレ①新規投資面談 ／ ロープレ②既存投資先支援（11:30まで） ／ DeNA Delight Conference参加（12:35〜）",
-      summary: "午前は新規投資面談・既存投資先支援の2大ロープレを実施（11:30終了）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」に全員で参加します。",
+      short_desc: "ロープレ①新規投資面談 ／ ロープレ②既存投資先支援（11:00まで） ／ DeNA Delight Conference参加（12:35〜）",
+      summary: "午前は新規投資面談・既存投資先支援の2大ロープレを実施（11:00終了）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」に全員で参加します。",
       timeline: [
         {
-          time: "9:00〜10:15",
+          time: "9:00〜10:00",
           title: "集合／ロープレ①：新規投資面談",
           tag: "ロープレ①",
           highlight: true,
           details: [
-            "起業家への質問",
-            "事業、市場、チームの評価",
+            "面談はどう進むのか",
+            "事業、市場、チームなどのQ&A",
             "投資判断に必要な論点の整理"
           ]
         },
         {
-          time: "10:15〜11:30",
+          time: "10:00〜11:00",
           title: "ロープレ②：既存投資先支援",
           tag: "ロープレ②",
           highlight: true,
           details: [
             "投資後の事業進捗確認",
             "経営課題の整理",
-            "次回ラウンドに向けた支援",
-            "※11:30で終了し、DeNAイベント会場へ移動"
+            "次回ラウンドに向けた支援"
           ]
         },
         {
-          time: "11:30〜12:30",
+          time: "11:00〜12:30",
           title: "ベルサール新宿南口へ移動／ランチ",
           tag: "移動・ランチ",
           details: [
-            "六本木からベルサール新宿南口へ移動",
+            "六本木オフィスからベルサール新宿南口へ移動",
             "会場近くで昼食",
             "※12:00開場 ／ 12:30開始"
           ]
@@ -251,22 +250,16 @@ window.INTERN_DATA = {
           image_url: "dena-conference.jpg",
           details: [
             "会場：ベルサール新宿南口（12:00開場／12:30開始）",
-            "12:35〜13:15｜AIネイティブな組織のつくり方（メルカリ 木村俊也 氏 × DeNA 陶山拓也 氏 × 住吉政一郎 氏）",
-            "13:15〜13:55｜a16zは日本の何に賭けるのか（a16z GP Martin Casado 氏 × DeNA 南場智子 氏 × 住吉政一郎 氏）",
-            "14:10〜14:50｜IPOだけが出口じゃない ― M&AとCVCを「味方にできる」起業家の条件（ANRI 佐俣アンリ 氏 × DeNA 南場智子 氏 × 住吉政一郎 氏）",
-            "15:00〜15:40｜DeNAを出て、上場まで（ミラティブ 赤川隼一 氏 × ベースフード 橋本舜 氏 × DeNA 南場智子 氏）",
-            "15:50〜16:35｜「大きく張る」勝負をどう決めるか（newmo 青柳直樹 氏 × DeNA 南場智子 氏 × Kiyo（小林清剛）氏）",
-            "16:45〜17:00｜Closing（DeNA 南場智子 氏）",
             "※17:30〜 懇親会 Mini Session（エンタメ最前線／プロダクトUX）"
           ]
         },
         {
           time: "17:00〜18:00",
-          title: "振り返り・総括／解散（または懇親会参加）",
+          title: "振り返り",
           tag: "振り返り",
           details: [
-            "DeNAイベントでのインサイト振り返り",
-            "次回（DAY 3）の事前案内"
+            "振り返り・総括／解散（または懇親会参加）",
+            "次回（DAY 3）に向けて"
           ]
         }
       ],
