@@ -195,6 +195,19 @@
               <!-- タイムライン -->
               <div class="timeline">
                 ${day.timeline.map((slot) => {
+                  if (slot.tag === '移動') {
+                    const noteText = (slot.details && slot.details.length > 0) ? slot.details.join('・') : '';
+                    return `
+                      <div class="timeline-item compact-slot">
+                        <div class="timeline-node"></div>
+                        <div class="detail-block compact-block">
+                          <span class="compact-time">${escapeHtml(slot.time)}</span>
+                          <span class="compact-title">${escapeHtml(slot.title)}</span>
+                          ${noteText ? `<span class="compact-note">（${escapeHtml(noteText)}）</span>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }
                   const linkedDoc = slot.doc_id ? DATA.workshops.find(w => w.id === slot.doc_id) : null;
                   const directUrl = linkedDoc ? (linkedDoc.file_url || linkedDoc.embed_url || '') : '';
                   return `
