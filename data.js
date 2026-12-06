@@ -113,23 +113,25 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "12:15〜13:15",
+          time: "12:15〜12:30",
+          title: "移動",
+          tag: "移動",
+          details: []
+        },
+        {
+          time: "12:30〜13:45",
           title: "ランチ：ソウルフード巡り①",
           tag: "ランチ",
-          details: ["みんなで"]
+          details: []
         },
         {
-          time: "13:15〜14:00",
-          title: "座学②：世界・日本のスタートアップとVCの歴史・立ち位置（旧座学①②集約）",
-          tag: "座学②",
-          doc_id: "doc-day1-2",
-          details: [
-            "米国・世界のスタートアップとベンチャーキャピタルの歴史（米国VC誕生から現代まで）",
-            "世界における日本の立ち位置／日本のスタートアップ・VC史の変遷と今後の成長機会"
-          ]
+          time: "13:45〜14:00",
+          title: "移動",
+          tag: "移動",
+          details: []
         },
         {
-          time: "14:00〜14:45",
+          time: "14:00〜15:00",
           title: "投資先または新規検討先とのMTG",
           tag: "実務同席",
           highlight: true,
@@ -139,30 +141,33 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "14:45〜15:00",
+          time: "15:00〜15:15",
           title: "休憩",
           tag: "休憩",
           details: []
         },
         {
-          time: "15:00〜15:45",
-          title: "日本を代表するスタートアップと日本のVC・産業",
-          tag: "座学",
-          doc_id: "doc-day1-3",
-          details: []
+          time: "15:15〜16:35",
+          title: "座学②：日本を代表するスタートアップ・VC産業とEast Ventures",
+          tag: "座学②",
+          doc_id: "doc-day1-2",
+          details: [
+            "世界・日本のスタートアップとVCの歴史・立ち位置",
+            "日本を代表するスタートアップと日本のVC・産業",
+            "East Venturesの歴史・役割・投資スタイル"
+          ]
         },
         {
-          time: "15:45〜16:45",
-          title: "East Venturesの歴史・役割・投資スタイル",
-          tag: "座学",
-          doc_id: "doc-day1-4",
+          time: "16:35〜16:45",
+          title: "休憩",
+          tag: "休憩",
           details: []
         },
         {
           time: "16:45〜17:45",
-          title: "シードVCの実務説明",
-          tag: "実務解説",
-          doc_id: "doc-day1-5",
+          title: "座学③：シードVCの実務説明",
+          tag: "座学③",
+          doc_id: "doc-day1-3",
           details: [
             "ソーシング",
             "投資判断",
@@ -521,13 +526,13 @@ window.INTERN_DATA = {
       id: "doc-day1-2",
       day: 1,
       category: "DAY 1｜座学資料②",
-      day_label: "12月8日（火）13:15〜14:00",
-      title: "世界・日本のスタートアップとVCの歴史・立ち位置（旧座学①②集約）",
+      day_label: "12月8日（火）15:15〜16:35",
+      title: "日本を代表するスタートアップ・VC産業とEast Ventures",
       topics: [
-        "米国・世界のベンチャーキャピタル誕生から現代までの変遷",
-        "テクノロジーの波とスタートアップエコシステムの拡大",
-        "グローバル市場における日本のスタートアップエコシステムの現在地",
-        "日本のスタートアップ・VC史の変遷と今後の成長機会"
+        "世界・日本のスタートアップとVCの歴史・立ち位置",
+        "日本を代表するスタートアップの軌跡とVC・産業の関わり",
+        "East Venturesの創業背景とこれまでの歩み",
+        "シードVCとしての役割とEVの投資フィロソフィー"
       ],
       embed_url: "",
       file_url: "",
@@ -537,33 +542,6 @@ window.INTERN_DATA = {
       id: "doc-day1-3",
       day: 1,
       category: "DAY 1｜座学資料③",
-      day_label: "12月8日（火）15:00〜15:45",
-      title: "日本を代表するスタートアップと日本のVC・産業",
-      topics: [
-        "日本を代表するスタートアップの軌跡とVC・産業の関わり"
-      ],
-      embed_url: "",
-      file_url: "",
-      slides: []
-    },
-    {
-      id: "doc-day1-4",
-      day: 1,
-      category: "DAY 1｜座学資料④",
-      day_label: "12月8日（火）15:45〜16:45",
-      title: "East Venturesの歴史・役割・投資スタイル",
-      topics: [
-        "East Venturesの創業背景とこれまでの歩み",
-        "シードVCとしての役割とEVの投資フィロソフィー"
-      ],
-      embed_url: "",
-      file_url: "",
-      slides: []
-    },
-    {
-      id: "doc-day1-5",
-      day: 1,
-      category: "DAY 1｜実務解説資料",
       day_label: "12月8日（火）16:45〜17:45",
       title: "シードVCの実務説明",
       topics: [
