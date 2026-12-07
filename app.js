@@ -173,7 +173,7 @@
           </div>
 
           <h1 class="ev-hero-title">East Ventures 4日間インターンシップ</h1>
-          <p class="ev-hero-sub">Winter Internship 2026 ｜ 座学・ロープレ・訪問の4日間ポータル</p>
+          <p class="ev-hero-sub">Winter Internship 2026</p>
 
           <!-- 4日間スタンプ進捗カード -->
           <div class="stamp-card" aria-label="4日間の進捗スタンプ">
