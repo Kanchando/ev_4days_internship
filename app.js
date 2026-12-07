@@ -30,6 +30,62 @@
   let dayFilter = '1';
   let docDayFilter = 'all';
 
+  // 4日間スタンプ進捗（localStorage永続化）
+  const STAMP_STORAGE_KEY = 'ev_intern_stamps_v1';
+  function loadStamps() {
+    try {
+      const raw = localStorage.getItem(STAMP_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(Number) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function saveStamps(list) {
+    try {
+      localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+  function toggleStamp(dayNum) {
+    const stamps = loadStamps();
+    const idx = stamps.indexOf(dayNum);
+    if (idx >= 0) {
+      stamps.splice(idx, 1);
+    } else {
+      stamps.push(dayNum);
+      stamps.sort((a, b) => a - b);
+    }
+    saveStamps(stamps);
+    return stamps;
+  }
+
+  // テキストや担当者名からEVメンバー情報を引くヘルパー
+  function findPersonByName(text) {
+    if (!text || !DATA.key_people) return null;
+    const normalized = String(text).replace(/\s+/g, '');
+    return DATA.key_people.find(p => {
+      const full = p.name.replace(/\s+/g, '');
+      const surname = p.name.split(/\s+/)[0];
+      return normalized.includes(full) || (surname && normalized.includes(surname));
+    }) || null;
+  }
+
+  function getSlotMembers(slot) {
+    if (!DATA.key_people) return [];
+    const found = [];
+    const seen = new Set();
+    const corpus = `${slot.title || ''} ${(slot.details || []).join(' ')}`.replace(/\s+/g, '');
+    DATA.key_people.forEach(p => {
+      const full = p.name.replace(/\s+/g, '');
+      const surname = p.name.split(/\s+/)[0];
+      if ((corpus.includes(full) || (surname && corpus.includes(surname))) && !seen.has(p.name)) {
+        seen.add(p.name);
+        found.push(p);
+      }
+    });
+    return found;
+  }
+
   // ルーティング
   function route() {
     const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -88,13 +144,64 @@
       { label: '土', cls: 'sat' }
     ];
 
+    const stamps = loadStamps();
+    const completedCount = stamps.length;
+
     let html = `
-      <!-- 概要ヒーローカード（コンパクト版） -->
-      <div class="study-hero" style="padding: 15px 18px; margin-bottom: 14px;">
-        <h1 style="font-family: var(--serif); font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 0; line-height: 1.35;">
-          East Ventures 4日間インターンシップ
-        </h1>
-      </div>
+      <!-- ビジュアル付き EVウェルカムヒーローバナー -->
+      <section class="ev-welcome-hero" aria-label="East Ventures 4日間インターンシップ">
+        <div class="ev-hero-bg-orbs" aria-hidden="true">
+          <span class="ev-orb ev-orb-1"></span>
+          <span class="ev-orb ev-orb-2"></span>
+          <span class="ev-orb ev-orb-3"></span>
+          <svg class="ev-hero-sparkles" viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M268 22L271 30L279 33L271 36L268 44L265 36L257 33L265 30L268 22Z" fill="rgba(255,255,255,0.55)"/>
+            <path d="M296 58L298 63L303 65L298 67L296 72L294 67L289 65L294 63L296 58Z" fill="rgba(255,255,255,0.42)"/>
+            <circle cx="242" cy="52" r="2.5" fill="rgba(255,255,255,0.45)"/>
+            <circle cx="286" cy="24" r="2" fill="rgba(255,255,255,0.35)"/>
+          </svg>
+        </div>
+
+        <div class="ev-hero-inner">
+          <div class="ev-hero-top-row">
+            <span class="ev-hero-pill">✨ WELCOME TO EAST VENTURES</span>
+            <a href="#/people" class="ev-hero-avatar-stack" title="EVメンバー一覧を見る">
+              ${(DATA.key_people || []).filter(p => p.avatar).map(p => `
+                <img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" class="ev-hero-mini-av">
+              `).join('')}
+            </a>
+          </div>
+
+          <h1 class="ev-hero-title">East Ventures 4日間インターンシップ</h1>
+          <p class="ev-hero-sub">Winter Internship 2026 ｜ 座学・ロープレ・訪問の4日間ポータル</p>
+
+          <!-- 4日間スタンプ進捗カード -->
+          <div class="stamp-card" aria-label="4日間の進捗スタンプ">
+            <div class="stamp-card-head">
+              <span class="stamp-card-label">🌟 4 DAYS STAMP</span>
+              <span class="stamp-card-status">${completedCount === 4 ? '🎉 4 / 4 COMPLETE!' : `${completedCount} / 4 DAYS`}</span>
+            </div>
+            <div class="stamp-steps">
+              ${DATA.schedule.map(d => {
+                const isDone = stamps.includes(d.day);
+                return `
+                  <button type="button"
+                          class="stamp-item ${isDone ? 'is-done' : ''}"
+                          data-toggle-stamp="${d.day}"
+                          aria-pressed="${isDone ? 'true' : 'false'}"
+                          title="DAY ${d.day}（12/${d.day_of_month}）の完了スタンプを切り替え">
+                    <span class="stamp-circle">
+                      ${isDone ? '<span class="stamp-check">✓</span>' : `<span class="stamp-num">D${d.day}</span>`}
+                    </span>
+                    <span class="stamp-date">12/${d.day_of_month}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="stamp-hint">終わった日の丸をタップして完了スタンプを押せます</div>
+          </div>
+        </div>
+      </section>
 
       <!-- 2026年12月 プログラムカレンダー -->
       <section class="cal-section" aria-label="2026年12月 プログラムカレンダー">
@@ -204,6 +311,7 @@
                   }
                   const linkedDoc = slot.doc_id ? DATA.workshops.find(w => w.id === slot.doc_id) : null;
                   const directUrl = linkedDoc ? (linkedDoc.file_url || linkedDoc.embed_url || '') : '';
+                  const slotMembers = getSlotMembers(slot);
                   return `
                     <div class="timeline-item ${slot.highlight ? 'featured' : ''}">
                       <div class="timeline-node"></div>
@@ -213,6 +321,17 @@
                           ${slot.tag ? `<span class="detail-block-tag">${escapeHtml(slot.tag)}</span>` : ''}
                         </div>
                         <div class="detail-block-title">${escapeHtml(slot.title)}</div>
+                        ${slotMembers.length > 0 ? `
+                          <div class="slot-member-row">
+                            ${slotMembers.map(m => `
+                              <a href="${escapeHtml(m.x_url || '#/people')}" target="${m.x_url ? '_blank' : '_self'}" rel="noopener noreferrer"
+                                 class="slot-member-chip" onclick="event.stopPropagation();" title="${escapeHtml(m.name)}（${escapeHtml(m.x_handle || '')}）">
+                                ${m.avatar ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="slot-member-av">` : `<span class="slot-member-av-fallback">${escapeHtml(m.name.charAt(0))}</span>`}
+                                <span class="slot-member-name">${escapeHtml(m.name)}</span>
+                              </a>
+                            `).join('')}
+                          </div>
+                        ` : ''}
                         ${linkedDoc && linkedDoc.slide_decks && linkedDoc.slide_decks.length > 0 ? renderSlideDeckViewerHtml(linkedDoc.slide_decks, `agenda-${day.day}-${slot.doc_id}`) : (slot.image_url ? `
                           <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(slot.image_url)}" data-zoom-alt="${escapeHtml(slot.title)}" style="margin: 10px 0;">
                             <img src="${escapeHtml(slot.image_url)}" alt="${escapeHtml(slot.title)}" style="width: 100%; height: auto; display: block; border-radius: 8px;">
@@ -266,6 +385,15 @@
     `;
 
     app.innerHTML = html;
+
+    // 4日間スタンプのトグル
+    app.querySelectorAll('[data-toggle-stamp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = Number(btn.getAttribute('data-toggle-stamp'));
+        toggleStamp(dNum);
+        renderAgenda({ animate: false });
+      });
+    });
 
     // 横スライド資料ビューアのイベント登録
     bindSlideDeckViewers(app);
@@ -421,6 +549,15 @@
     `;
 
     app.innerHTML = html;
+
+    // 4日間スタンプのトグル
+    app.querySelectorAll('[data-toggle-stamp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = Number(btn.getAttribute('data-toggle-stamp'));
+        toggleStamp(dNum);
+        renderAgenda({ animate: false });
+      });
+    });
 
     // 横スライド資料ビューアのイベント登録
     bindSlideDeckViewers(app);
@@ -1048,12 +1185,18 @@
         <div class="slide-deck-head">
           ${showTabs ? `
           <div class="slide-deck-tabs" role="tablist" aria-label="資料の担当者切り替え">
-            ${decks.map((dk, idx) => `
-              <button type="button" class="slide-deck-tab ${idx === 0 ? 'active' : ''}" data-deck-select="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
-                <span class="slide-deck-author-icon">👤</span>
-                <span>${escapeHtml(dk.label || dk.author)}の資料</span>
-              </button>
-            `).join('')}
+            ${decks.map((dk, idx) => {
+              const person = findPersonByName(dk.author || dk.label);
+              const avHtml = person && person.avatar
+                ? `<img src="${escapeHtml(person.avatar)}" alt="${escapeHtml(dk.author || '')}" class="slide-deck-author-av">`
+                : `<span class="slide-deck-author-icon">👤</span>`;
+              return `
+                <button type="button" class="slide-deck-tab ${idx === 0 ? 'active' : ''}" data-deck-select="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                  ${avHtml}
+                  <span>${escapeHtml(dk.label || dk.author)}の資料</span>
+                </button>
+              `;
+            }).join('')}
           </div>
           ` : ''}
           <div class="slide-deck-meta">
