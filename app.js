@@ -1192,7 +1192,7 @@
               return `
                 <button type="button" class="slide-deck-tab ${idx === 0 ? 'active' : ''}" data-deck-select="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
                   ${avHtml}
-                  <span>${escapeHtml(dk.label || dk.author)}の資料</span>
+                  <span>${escapeHtml(dk.label || dk.author)}</span>
                 </button>
               `;
             }).join('')}
