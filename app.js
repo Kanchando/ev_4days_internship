@@ -648,13 +648,18 @@
                       </a>
                     ` : ''}
                   </div>
-                  ${p.roles && p.roles.length > 0 ? `
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
-                      ${p.roles.map(r => `
+                  ${(p.roles && p.roles.length > 0) || p.mbti ? `
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px;">
+                      ${(p.roles || []).map(r => `
                         <span style="font-size: 11.5px; font-weight: 700; color: var(--ev-blue); background: rgba(0, 149, 217, 0.10); padding: 2px 10px; border-radius: 999px;">
                           ${escapeHtml(r)}
                         </span>
                       `).join('')}
+                      ${p.mbti ? `
+                        <span class="mbti-pill mbti-${escapeHtml(p.mbti_group || 'analyst')}">
+                          <span class="mbti-code">${escapeHtml(p.mbti)}</span>${p.mbti_label ? `<span class="mbti-sep">・</span><span>${escapeHtml(p.mbti_label)}</span>` : ''}
+                        </span>
+                      ` : ''}
                     </div>
                   ` : ''}
                 </div>
@@ -754,14 +759,15 @@
     // 4. EVメンバー
     DATA.key_people.forEach((p, idx) => {
       const rolesStr = (p.roles || []).join(' ／ ');
-      const text = `EVメンバー ${p.name} ${p.x_handle || ''} ${rolesStr}`.toLowerCase();
+      const mbtiStr = p.mbti ? `${p.mbti}${p.mbti_label ? '・' + p.mbti_label : ''}` : '';
+      const text = `EVメンバー MBTI ${p.name} ${p.x_handle || ''} ${rolesStr} ${mbtiStr}`.toLowerCase();
       let hits = 0;
       tokens.forEach(t => { if (text.includes(t)) hits++; });
       if (hits > 0) {
         results.push({
           badge: 'EVメンバー',
           title: p.name,
-          snippet: `${rolesStr}${p.x_handle ? ' ｜ 𝕏 ' + p.x_handle : ''}`,
+          snippet: `${rolesStr}${mbtiStr ? ' ｜ ' + mbtiStr : ''}${p.x_handle ? ' ｜ 𝕏 ' + p.x_handle : ''}`,
           tab: 'people',
           targetId: `person-${idx}`,
           score: hits * 11

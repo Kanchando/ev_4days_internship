@@ -805,42 +805,60 @@ window.INTERN_DATA = {
       avatar: "avatar-evkaneko.jpg",
       x_url: "https://x.com/evkaneko",
       x_handle: "@evkaneko",
-      roles: ["East Ventures代表", "パートナー"]
+      roles: ["East Ventures代表", "パートナー"],
+      mbti: "ISTP",
+      mbti_label: "巨匠",
+      mbti_group: "explorer"
     },
     {
       name: "毛利 洵平",
       avatar: "avatar-mouriQQ.jpg",
       x_url: "https://x.com/mouriQQ",
       x_handle: "@mouriQQ",
-      roles: ["パートナー", "バックオフィス担当"]
+      roles: ["パートナー", "バックオフィス担当"],
+      mbti: "ISFJ",
+      mbti_label: "擁護者",
+      mbti_group: "sentinel"
     },
     {
       name: "村上 雄也",
       avatar: "avatar-yu8muraka3.jpg",
       x_url: "https://x.com/yu8muraka3",
       x_handle: "@yu8muraka3",
-      roles: ["パートナー", "投資担当"]
+      roles: ["パートナー", "投資担当"],
+      mbti: "INTP",
+      mbti_label: "論理学者",
+      mbti_group: "analyst"
     },
     {
       name: "大柴 貴紀",
       avatar: "avatar-takanori1976.jpg",
       x_url: "https://x.com/takanori1976",
       x_handle: "@takanori1976",
-      roles: ["フェロー"]
+      roles: ["フェロー"],
+      mbti: "INFJ",
+      mbti_label: "提唱者",
+      mbti_group: "diplomat"
     },
     {
       name: "平田 智基",
       avatar: "avatar-t_10_a.jpg",
       x_url: "https://x.com/t_10_a",
       x_handle: "@t_10_a",
-      roles: ["投資担当"]
+      roles: ["投資担当"],
+      mbti: "ENFP",
+      mbti_label: "広報運動家",
+      mbti_group: "diplomat"
     },
     {
       name: "神門 崇晶",
       avatar: "avatar-takaaki_kando.jpg",
       x_url: "https://x.com/takaaki_kando",
       x_handle: "@takaaki_kando",
-      roles: ["投資担当"]
+      roles: ["投資担当"],
+      mbti: "INTP",
+      mbti_label: "論理学者",
+      mbti_group: "analyst"
     }
   ],
 
