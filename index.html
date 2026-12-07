@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207-cal8">
+  <link rel="stylesheet" href="style.css?v=20261207-cal9">
 </head>
 <body>
   <div class="shell">
@@ -100,9 +100,37 @@
       <button type="button" class="img-lightbox-close" id="img-lightbox-close" aria-label="閉じる">✕ 閉じる</button>
       <img src="" alt="" class="img-lightbox-target" id="img-lightbox-target">
     </div>
+
+    <!-- 拡大・横スライド資料ライトボックス -->
+    <div class="slide-lightbox" id="slide-lightbox" role="dialog" aria-modal="true" aria-label="資料拡大スライドビューア">
+      <div class="slide-lb-topbar">
+        <div class="slide-lb-info">
+          <span class="slide-lb-author" id="slide-lb-author"></span>
+          <span class="slide-lb-counter" id="slide-lb-counter">1 / 1</span>
+        </div>
+        <button type="button" class="slide-lb-close" id="slide-lb-close" aria-label="閉じる">✕ 閉じる</button>
+      </div>
+      <div class="slide-lb-stage">
+        <div class="slide-lb-viewport" id="slide-lb-viewport">
+          <div class="slide-lb-track" id="slide-lb-track"></div>
+        </div>
+        <button type="button" class="slide-lb-arrow slide-lb-prev" id="slide-lb-prev" aria-label="前のスライド">‹</button>
+        <button type="button" class="slide-lb-arrow slide-lb-next" id="slide-lb-next" aria-label="次のスライド">›</button>
+      </div>
+      <div class="slide-lb-footer">
+        <button type="button" class="slide-lb-foot-btn" id="slide-lb-foot-prev">‹ 前へ</button>
+        <div class="slide-lb-progress-wrap">
+          <div class="slide-lb-progress-bar">
+            <div class="slide-lb-progress-fill" id="slide-lb-progress"></div>
+          </div>
+          <span class="slide-lb-hint">左右クリック・矢印キー・スワイプでスライド</span>
+        </div>
+        <button type="button" class="slide-lb-foot-btn" id="slide-lb-foot-next">次へ ›</button>
+      </div>
+    </div>
   </div>
 
-  <script src="data.js?v=20261207-cal8"></script>
-  <script src="app.js?v=20261207-cal8"></script>
+  <script src="data.js?v=20261207-cal9"></script>
+  <script src="app.js?v=20261207-cal9"></script>
 </body>
 </html>

@@ -895,8 +895,145 @@
     } else if (e.key === 'Escape') {
       closeSearchModal();
       closeLightbox();
+      closeSlideLightbox();
+    } else if (slideLightbox && slideLightbox.classList.contains('active')) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepSlideLightbox(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepSlideLightbox(-1);
+      }
     }
   });
+
+  // =========================================================================
+  // 拡大・横スライド資料ライトボックス
+  // =========================================================================
+  const slideLightbox = document.getElementById('slide-lightbox');
+  const slideLbAuthor = document.getElementById('slide-lb-author');
+  const slideLbCounter = document.getElementById('slide-lb-counter');
+  const slideLbClose = document.getElementById('slide-lb-close');
+  const slideLbViewport = document.getElementById('slide-lb-viewport');
+  const slideLbTrack = document.getElementById('slide-lb-track');
+  const slideLbPrev = document.getElementById('slide-lb-prev');
+  const slideLbNext = document.getElementById('slide-lb-next');
+  const slideLbFootPrev = document.getElementById('slide-lb-foot-prev');
+  const slideLbFootNext = document.getElementById('slide-lb-foot-next');
+  const slideLbProgress = document.getElementById('slide-lb-progress');
+
+  let activeLbDeck = null;
+  let activeLbIndex = 0;
+  let activeLbOnChange = null;
+
+  function updateSlideLightboxView() {
+    if (!activeLbDeck || !slideLbTrack) return;
+    const slides = activeLbDeck.slides || [];
+    const total = slides.length;
+    if (activeLbIndex < 0) activeLbIndex = 0;
+    if (activeLbIndex >= total) activeLbIndex = Math.max(0, total - 1);
+
+    slideLbTrack.style.transform = `translateX(-${activeLbIndex * 100}%)`;
+    if (slideLbCounter) {
+      slideLbCounter.textContent = total > 0 ? `${activeLbIndex + 1} / ${total}` : '0 / 0';
+    }
+    if (slideLbProgress) {
+      slideLbProgress.style.width = total > 0 ? `${((activeLbIndex + 1) / total) * 100}%` : '0%';
+    }
+    [slideLbPrev, slideLbFootPrev].forEach(b => { if (b) b.disabled = activeLbIndex <= 0; });
+    [slideLbNext, slideLbFootNext].forEach(b => { if (b) b.disabled = activeLbIndex >= total - 1; });
+
+    if (typeof activeLbOnChange === 'function') {
+      activeLbOnChange(activeLbIndex);
+    }
+  }
+
+  function stepSlideLightbox(delta) {
+    if (!activeLbDeck) return;
+    const total = (activeLbDeck.slides || []).length;
+    const nextIdx = activeLbIndex + delta;
+    if (nextIdx >= 0 && nextIdx < total) {
+      activeLbIndex = nextIdx;
+      updateSlideLightboxView();
+    }
+  }
+
+  function openSlideLightbox(deck, startIdx, onChange) {
+    if (!slideLightbox || !slideLbTrack || !deck) return;
+    const slides = deck.slides || [];
+    if (slides.length === 0) return;
+
+    activeLbDeck = deck;
+    activeLbIndex = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+    activeLbOnChange = onChange || null;
+
+    if (slideLbAuthor) {
+      slideLbAuthor.textContent = `👤 ${deck.author}${deck.title ? `｜${deck.title}` : ''}`;
+    }
+
+    slideLbTrack.style.transition = 'none';
+    slideLbTrack.innerHTML = slides.map((src, sIdx) => `
+      <div class="slide-lb-item">
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(deck.author)} 資料 ${sIdx + 1}/${slides.length}" draggable="false">
+      </div>
+    `).join('');
+    slideLbTrack.style.transform = `translateX(-${activeLbIndex * 100}%)`;
+    requestAnimationFrame(() => {
+      slideLbTrack.style.transition = '';
+    });
+
+    updateSlideLightboxView();
+    slideLightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSlideLightbox() {
+    if (!slideLightbox) return;
+    slideLightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (slideLbClose) slideLbClose.addEventListener('click', closeSlideLightbox);
+  if (slideLbPrev) slideLbPrev.addEventListener('click', () => stepSlideLightbox(-1));
+  if (slideLbNext) slideLbNext.addEventListener('click', () => stepSlideLightbox(1));
+  if (slideLbFootPrev) slideLbFootPrev.addEventListener('click', () => stepSlideLightbox(-1));
+  if (slideLbFootNext) slideLbFootNext.addEventListener('click', () => stepSlideLightbox(1));
+
+  if (slideLbViewport) {
+    let lbTouchX = 0;
+    let lbTouchY = 0;
+    let lbSwiped = false;
+
+    slideLbViewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        lbTouchX = e.touches[0].clientX;
+        lbTouchY = e.touches[0].clientY;
+        lbSwiped = false;
+      }
+    }, { passive: true });
+
+    slideLbViewport.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - lbTouchX;
+        const dy = e.changedTouches[0].clientY - lbTouchY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          lbSwiped = true;
+          stepSlideLightbox(dx < 0 ? 1 : -1);
+        }
+      }
+    }, { passive: true });
+
+    slideLbViewport.addEventListener('click', (e) => {
+      if (lbSwiped) { lbSwiped = false; return; }
+      const rect = slideLbViewport.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.35) {
+        stepSlideLightbox(-1);
+      } else {
+        stepSlideLightbox(1);
+      }
+    });
+  }
 
   // =========================================================================
   // 横スライド式・担当者別スライドデッキビューア
@@ -935,7 +1072,7 @@
 
           <button type="button" class="slide-nav-arrow slide-nav-prev" data-slide-prev aria-label="前のスライド" disabled>‹</button>
           <button type="button" class="slide-nav-arrow slide-nav-next" data-slide-next aria-label="次のスライド" ${total <= 1 ? 'disabled' : ''}>›</button>
-          <button type="button" class="slide-zoom-btn" data-slide-zoom aria-label="スライドを拡大表示">🔍 拡大</button>
+          <button type="button" class="slide-zoom-btn" data-slide-zoom aria-label="拡大してスライドを読む">🔍 拡大してスライド</button>
         </div>
 
         <div class="slide-carousel-footer">
@@ -944,7 +1081,7 @@
             <div class="slide-progress-bar">
               <div class="slide-progress-fill" data-slide-progress style="width: ${total > 0 ? (100 / total) : 0}%;"></div>
             </div>
-            <span class="slide-swipe-hint">左右クリック・スワイプでスライド</span>
+            <span class="slide-swipe-hint">画像タップで拡大スライド ／ 左右スワイプ可</span>
           </div>
           <button type="button" class="slide-foot-btn" data-slide-next ${total <= 1 ? 'disabled' : ''}>次へ ›</button>
         </div>
@@ -1060,18 +1197,23 @@
         });
       });
 
-      if (zoomBtn) {
-        zoomBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const deck = decks[deckIdx];
-          const src = (deck.slides || [])[slideIdx];
-          if (src) {
-            openLightbox(src, `${deck.author} 資料 ${slideIdx + 1}/${deck.slides.length}`);
-          }
+      function openCurrentInSlideLightbox() {
+        const deck = decks[deckIdx];
+        if (!deck || !deck.slides || deck.slides.length === 0) return;
+        openSlideLightbox(deck, slideIdx, (syncedIdx) => {
+          slideIdx = syncedIdx;
+          updateView();
         });
       }
 
-      // 画像の左右クリック・タッチスワイプで横スライド
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCurrentInSlideLightbox();
+        });
+      }
+
+      // 画像タップで拡大スライドライトボックスを起動（スワイプ時はインライン切替）
       if (viewportEl) {
         let touchStartX = 0;
         let touchStartY = 0;
@@ -1106,14 +1248,7 @@
         viewportEl.addEventListener('click', (e) => {
           e.stopPropagation();
           if (swiped) { swiped = false; return; }
-          const rect = viewportEl.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / rect.width;
-          const total = (decks[deckIdx].slides || []).length;
-          if (relX < 0.35) {
-            if (slideIdx > 0) { slideIdx--; updateView(); }
-          } else {
-            if (slideIdx < total - 1) { slideIdx++; updateView(); }
-          }
+          openCurrentInSlideLightbox();
         });
       }
 
