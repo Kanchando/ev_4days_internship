@@ -631,8 +631,8 @@
           <div class="study-section-card" id="person-${idx}" style="margin-bottom: 0; padding: 14px 16px;">
             <div style="display: flex; gap: 13px; align-items: center; justify-content: space-between;">
               <div style="display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1;">
-                <div class="speaker-avatar-circle" style="width: 42px; height: 42px; font-size: 15px;">
-                  ${escapeHtml(p.name.charAt(0))}
+                <div class="speaker-avatar-circle ${p.avatar ? 'has-img' : ''}" style="width: 48px; height: 48px; font-size: 16px;">
+                  ${p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" class="speaker-avatar-img" loading="lazy">` : escapeHtml(p.name.charAt(0))}
                 </div>
                 <div style="min-width: 0; flex: 1;">
                   <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">

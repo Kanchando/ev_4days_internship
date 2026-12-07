@@ -802,36 +802,42 @@ window.INTERN_DATA = {
   key_people: [
     {
       name: "金子 剛士",
+      avatar: "avatar-evkaneko.jpg",
       x_url: "https://x.com/evkaneko",
       x_handle: "@evkaneko",
       roles: ["East Ventures代表", "パートナー"]
     },
     {
       name: "毛利 洵平",
+      avatar: "avatar-mouriQQ.jpg",
       x_url: "https://x.com/mouriQQ",
       x_handle: "@mouriQQ",
       roles: ["パートナー", "バックオフィス担当"]
     },
     {
       name: "村上 雄也",
+      avatar: "avatar-yu8muraka3.jpg",
       x_url: "https://x.com/yu8muraka3",
       x_handle: "@yu8muraka3",
       roles: ["パートナー", "投資担当"]
     },
     {
       name: "大柴 貴紀",
+      avatar: "avatar-takanori1976.jpg",
       x_url: "https://x.com/takanori1976",
       x_handle: "@takanori1976",
       roles: ["フェロー"]
     },
     {
       name: "平田 智基",
+      avatar: "avatar-t_10_a.jpg",
       x_url: "https://x.com/t_10_a",
       x_handle: "@t_10_a",
       roles: ["投資担当"]
     },
     {
       name: "神門 崇晶",
+      avatar: "avatar-takaaki_kando.jpg",
       x_url: "https://x.com/takaaki_kando",
       x_handle: "@takaaki_kando",
       roles: ["投資担当"]
