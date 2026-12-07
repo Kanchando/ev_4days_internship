@@ -533,15 +533,15 @@ window.INTERN_DATA = {
           label: "神門さん",
           title: "インプットを「資産」に変える（Obsidian × AI）",
           slides: [
-            "slide-kando-1.png",
-            "slide-kando-2.png",
-            "slide-kando-3.png",
-            "slide-kando-4.png",
-            "slide-kando-5.png",
-            "slide-kando-6.png",
-            "slide-kando-7.png",
-            "slide-kando-8.png",
-            "slide-kando-9.png"
+            "slide-kando-1.png?v=2",
+            "slide-kando-2.png?v=2",
+            "slide-kando-3.png?v=2",
+            "slide-kando-4.png?v=2",
+            "slide-kando-5.png?v=2",
+            "slide-kando-6.png?v=2",
+            "slide-kando-7.png?v=2",
+            "slide-kando-8.png?v=2",
+            "slide-kando-9.png?v=2"
           ]
         }
       ],
