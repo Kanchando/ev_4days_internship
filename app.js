@@ -90,13 +90,7 @@
 
     let html = `
       <!-- 概要ヒーローカード（コンパクト版） -->
-      <div class="study-hero" style="padding: 16px 18px; margin-bottom: 14px;">
-        <div class="study-hero-meta" style="margin-bottom: 6px;">
-          <span class="study-badge">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            全4日間｜12/8(火)・10(木)・15(火)・17(木)
-          </span>
-        </div>
+      <div class="study-hero" style="padding: 15px 18px; margin-bottom: 14px;">
         <h1 style="font-family: var(--serif); font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 0; line-height: 1.35;">
           East Ventures 4日間インターンシップ
         </h1>
