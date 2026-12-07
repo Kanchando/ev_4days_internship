@@ -526,6 +526,23 @@ window.INTERN_DATA = {
             "slide-info-12.png",
             "slide-info-13.png"
           ]
+        },
+        {
+          id: "kando",
+          author: "神門 崇晶",
+          label: "神門さん",
+          title: "インプットを「資産」に変える（Obsidian × AI）",
+          slides: [
+            "slide-kando-1.png",
+            "slide-kando-2.png",
+            "slide-kando-3.png",
+            "slide-kando-4.png",
+            "slide-kando-5.png",
+            "slide-kando-6.png",
+            "slide-kando-7.png",
+            "slide-kando-8.png",
+            "slide-kando-9.png"
+          ]
         }
       ],
       slides: [
