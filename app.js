@@ -219,12 +219,12 @@
                           ${slot.tag ? `<span class="detail-block-tag">${escapeHtml(slot.tag)}</span>` : ''}
                         </div>
                         <div class="detail-block-title">${escapeHtml(slot.title)}</div>
-                        ${slot.image_url ? `
+                        ${linkedDoc && linkedDoc.slide_decks && linkedDoc.slide_decks.length > 0 ? renderSlideDeckViewerHtml(linkedDoc.slide_decks, `agenda-${day.day}-${slot.doc_id}`) : (slot.image_url ? `
                           <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(slot.image_url)}" data-zoom-alt="${escapeHtml(slot.title)}" style="margin: 10px 0;">
                             <img src="${escapeHtml(slot.image_url)}" alt="${escapeHtml(slot.title)}" style="width: 100%; height: auto; display: block; border-radius: 8px;">
                             <span class="zoomable-img-badge">🔍 クリックして拡大</span>
                           </div>
-                        ` : ''}
+                        ` : '')}
                         ${slot.details && slot.details.length > 0 ? `
                           <ul class="detail-block-summary-list" style="margin-bottom: 0;">
                             ${slot.details.map(det => `<li>${escapeHtml(det)}</li>`).join('')}
@@ -272,6 +272,9 @@
     `;
 
     app.innerHTML = html;
+
+    // 横スライド資料ビューアのイベント登録
+    bindSlideDeckViewers(app);
 
     // スライド・イベント画像クリックで拡大
     app.querySelectorAll('[data-zoom-src]').forEach(wrap => {
@@ -386,7 +389,7 @@
               <div style="margin: 10px 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); aspect-ratio: 16 / 9; background: var(--soft);">
                 <iframe src="${escapeHtml(ws.embed_url)}" style="width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
               </div>
-            ` : ws.slides && ws.slides.length > 0 ? `
+            ` : ws.slide_decks && ws.slide_decks.length > 0 ? renderSlideDeckViewerHtml(ws.slide_decks, `ws-${ws.id}`) : ws.slides && ws.slides.length > 0 ? `
               <div style="display: flex; flex-direction: column; gap: 10px; margin: 10px 0;">
                 ${ws.slides.map((sl, sIdx) => `
                   <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(sl)}" data-zoom-alt="${escapeHtml(ws.title)} スライド${sIdx + 1}">
@@ -424,6 +427,9 @@
     `;
 
     app.innerHTML = html;
+
+    // 横スライド資料ビューアのイベント登録
+    bindSlideDeckViewers(app);
 
     // 日別資料フィルターピル
     app.querySelectorAll('[data-doc-day-filter]').forEach(btn => {
@@ -709,7 +715,8 @@
 
     // 2. 資料
     DATA.workshops.forEach(ws => {
-      const text = `資料 ${ws.category} ${ws.day_label} ${ws.title} ${(ws.topics || []).join(' ')}`.toLowerCase();
+      const deckText = (ws.slide_decks || []).map(d => `${d.author || ''} ${d.label || ''} ${d.title || ''}`).join(' ');
+      const text = `資料 ${ws.category} ${ws.day_label} ${ws.title} ${(ws.topics || []).join(' ')} ${deckText}`.toLowerCase();
       let hits = 0;
       tokens.forEach(t => { if (text.includes(t)) hits++; });
       if (hits > 0) {
@@ -890,6 +897,229 @@
       closeLightbox();
     }
   });
+
+  // =========================================================================
+  // 横スライド式・担当者別スライドデッキビューア
+  // =========================================================================
+  function renderSlideDeckViewerHtml(decks, viewerId) {
+    if (!decks || decks.length === 0) return '';
+    const firstDeck = decks[0];
+    const total = (firstDeck.slides || []).length;
+    return `
+      <div class="slide-deck-viewer" data-viewer-id="${escapeHtml(viewerId)}" data-deck-idx="0" data-slide-idx="0">
+        <div class="slide-deck-head">
+          <div class="slide-deck-tabs" role="tablist" aria-label="資料の担当者切り替え">
+            ${decks.map((dk, idx) => `
+              <button type="button" class="slide-deck-tab ${idx === 0 ? 'active' : ''}" data-deck-select="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                <span class="slide-deck-author-icon">👤</span>
+                <span>${escapeHtml(dk.label || dk.author)}の資料</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="slide-deck-meta">
+            <span class="slide-deck-author-name" data-deck-title>${escapeHtml(firstDeck.author)}${firstDeck.title ? `｜${escapeHtml(firstDeck.title)}` : ''}</span>
+            <span class="slide-deck-counter" data-slide-counter>1 / ${total}</span>
+          </div>
+        </div>
+
+        <div class="slide-carousel-stage">
+          <div class="slide-carousel-viewport">
+            <div class="slide-carousel-track" data-slide-track>
+              ${(firstDeck.slides || []).map((src, sIdx) => `
+                <div class="slide-carousel-item">
+                  <img src="${escapeHtml(src)}" alt="${escapeHtml(firstDeck.author)} 資料 ${sIdx + 1}/${total}" loading="${sIdx === 0 ? 'eager' : 'lazy'}" draggable="false">
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" class="slide-nav-arrow slide-nav-prev" data-slide-prev aria-label="前のスライド" disabled>‹</button>
+          <button type="button" class="slide-nav-arrow slide-nav-next" data-slide-next aria-label="次のスライド" ${total <= 1 ? 'disabled' : ''}>›</button>
+          <button type="button" class="slide-zoom-btn" data-slide-zoom aria-label="スライドを拡大表示">🔍 拡大</button>
+        </div>
+
+        <div class="slide-carousel-footer">
+          <button type="button" class="slide-foot-btn" data-slide-prev disabled>‹ 前へ</button>
+          <div class="slide-progress-wrap">
+            <div class="slide-progress-bar">
+              <div class="slide-progress-fill" data-slide-progress style="width: ${total > 0 ? (100 / total) : 0}%;"></div>
+            </div>
+            <span class="slide-swipe-hint">左右クリック・スワイプでスライド</span>
+          </div>
+          <button type="button" class="slide-foot-btn" data-slide-next ${total <= 1 ? 'disabled' : ''}>次へ ›</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindSlideDeckViewers(container) {
+    const viewers = container.querySelectorAll('.slide-deck-viewer');
+    viewers.forEach(viewer => {
+      // 親カードの資料タブ遷移クリックを遮断
+      viewer.addEventListener('click', (e) => e.stopPropagation());
+
+      const viewerId = viewer.getAttribute('data-viewer-id') || '';
+      // 対応するworkshopのslide_decksを取得
+      let decks = [];
+      DATA.workshops.forEach(ws => {
+        if (ws.slide_decks && (viewerId.endsWith(ws.id))) {
+          decks = ws.slide_decks;
+        }
+      });
+      if (!decks || decks.length === 0) return;
+
+      let deckIdx = 0;
+      let slideIdx = 0;
+
+      const trackEl = viewer.querySelector('[data-slide-track]');
+      const counterEl = viewer.querySelector('[data-slide-counter]');
+      const titleEl = viewer.querySelector('[data-deck-title]');
+      const progressEl = viewer.querySelector('[data-slide-progress]');
+      const prevBtns = viewer.querySelectorAll('[data-slide-prev]');
+      const nextBtns = viewer.querySelectorAll('[data-slide-next]');
+      const zoomBtn = viewer.querySelector('[data-slide-zoom]');
+      const tabBtns = viewer.querySelectorAll('[data-deck-select]');
+      const viewportEl = viewer.querySelector('.slide-carousel-viewport');
+
+      function updateView() {
+        const deck = decks[deckIdx] || { author: '', title: '', slides: [] };
+        const slides = deck.slides || [];
+        const total = slides.length;
+        if (slideIdx < 0) slideIdx = 0;
+        if (slideIdx >= total) slideIdx = Math.max(0, total - 1);
+
+        if (trackEl) {
+          trackEl.style.transform = `translateX(-${slideIdx * 100}%)`;
+        }
+        if (counterEl) {
+          counterEl.textContent = total > 0 ? `${slideIdx + 1} / ${total}` : '0 / 0';
+        }
+        if (progressEl) {
+          progressEl.style.width = total > 0 ? `${((slideIdx + 1) / total) * 100}%` : '0%';
+        }
+        prevBtns.forEach(b => { b.disabled = slideIdx <= 0; });
+        nextBtns.forEach(b => { b.disabled = slideIdx >= total - 1; });
+      }
+
+      function switchDeck(newIdx) {
+        if (newIdx === deckIdx || !decks[newIdx]) return;
+        deckIdx = newIdx;
+        slideIdx = 0;
+        const deck = decks[deckIdx];
+        const slides = deck.slides || [];
+        const total = slides.length;
+
+        tabBtns.forEach((b, i) => {
+          const active = i === deckIdx;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (titleEl) {
+          titleEl.textContent = `${deck.author}${deck.title ? `｜${deck.title}` : ''}`;
+        }
+        if (trackEl) {
+          trackEl.style.transition = 'none';
+          trackEl.innerHTML = slides.map((src, sIdx) => `
+            <div class="slide-carousel-item">
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(deck.author)} 資料 ${sIdx + 1}/${total}" loading="${sIdx === 0 ? 'eager' : 'lazy'}" draggable="false">
+            </div>
+          `).join('');
+          trackEl.style.transform = 'translateX(0%)';
+          requestAnimationFrame(() => {
+            trackEl.style.transition = '';
+          });
+        }
+        updateView();
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          switchDeck(Number(btn.getAttribute('data-deck-select')));
+        });
+      });
+
+      prevBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (slideIdx > 0) {
+            slideIdx--;
+            updateView();
+          }
+        });
+      });
+
+      nextBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const total = (decks[deckIdx].slides || []).length;
+          if (slideIdx < total - 1) {
+            slideIdx++;
+            updateView();
+          }
+        });
+      });
+
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const deck = decks[deckIdx];
+          const src = (deck.slides || [])[slideIdx];
+          if (src) {
+            openLightbox(src, `${deck.author} 資料 ${slideIdx + 1}/${deck.slides.length}`);
+          }
+        });
+      }
+
+      // 画像の左右クリック・タッチスワイプで横スライド
+      if (viewportEl) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let swiped = false;
+
+        viewportEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            swiped = false;
+          }
+        }, { passive: true });
+
+        viewportEl.addEventListener('touchend', (e) => {
+          if (e.changedTouches.length === 1) {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+              swiped = true;
+              const total = (decks[deckIdx].slides || []).length;
+              if (dx < 0 && slideIdx < total - 1) {
+                slideIdx++;
+                updateView();
+              } else if (dx > 0 && slideIdx > 0) {
+                slideIdx--;
+                updateView();
+              }
+            }
+          }
+        }, { passive: true });
+
+        viewportEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (swiped) { swiped = false; return; }
+          const rect = viewportEl.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          const total = (decks[deckIdx].slides || []).length;
+          if (relX < 0.35) {
+            if (slideIdx > 0) { slideIdx--; updateView(); }
+          } else {
+            if (slideIdx < total - 1) { slideIdx++; updateView(); }
+          }
+        });
+      }
+
+      updateView();
+    });
+  }
 
   function escapeHtml(str) {
     if (!str) return '';

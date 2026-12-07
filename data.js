@@ -6,12 +6,12 @@ window.INTERN_DATA = {
     welcome_message: "VC・スタートアップの歴史から、4大ロープレ、DeNAカンファレンス、法人設立実習＆アポ面談同席、創志荘イベント・投資先2社訪問まで、4日間の全スケジュールと資料をまとめたポータルです。",
     duration: "全4日間｜12/8(火)・12/10(木)・12/15(火)・12/17(木)",
     location: "六本木オフィス ／ ベルサール新宿南口 ／ Hive Shibuya ／ 本郷・創志荘 ／ 投資先各社",
-    hours_summary: "DAY 1：10:45〜18:00 ／ DAY 2：9:00〜17:00（17:30〜懇親会） ／ DAY 3：11:00〜18:00 ／ DAY 4：9:00〜18:00",
+    hours_summary: "DAY 1：10:45〜18:15 ／ DAY 2：9:00〜17:00（17:30〜懇親会） ／ DAY 3：11:00〜18:00 ／ DAY 4：9:00〜18:00",
     pillars: [
       {
         keyword: "DAY 1｜12/8 (Tue)",
         title: "座学：VC・スタートアップの歴史とEV",
-        description: "世界と日本のスタートアップ史、村上さん担当のリアルMTG同席、シードVC実務の全体像を習得します。"
+        description: "世界と日本のスタートアップ史、平田さん担当の投資先MTG同席、シードVC実務の全体像を習得します。"
       },
       {
         keyword: "DAY 2｜12/10 (Thu)",
@@ -77,7 +77,7 @@ window.INTERN_DATA = {
       day_of_month: 8,
       cal_label: ["座学"],
       date: "12月8日（火）",
-      hours: "10:45〜18:00",
+      hours: "10:45〜18:15",
       meeting_time: "10:45 六本木オフィス（ビルの5B）集合",
       title: "座学：VC・スタートアップの歴史とEast Ventures",
       theme: "自己紹介・情報収集術と世界・日本のスタートアップ史、シードVC実務の全体像を掴む",
@@ -87,7 +87,7 @@ window.INTERN_DATA = {
       map_links: [
         { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" }
       ],
-      short_desc: "EVメンバー詳細自己紹介＆情報収集術 ／ 世界・日本のVC史 ／ 村上さんMTG同席 ／ 実務解説",
+      short_desc: "EVメンバー詳細自己紹介＆情報収集術 ／ 投資先MTG①② ／ 世界・日本のVC史 ／ 実務解説",
       summary: "オリエンテーション後、EVメンバー各自の詳細な自己紹介と情報収集術、世界・日本のVC史を学び、実際の面談同席や講義でシードVCの全体像を掴みます。",
       timeline: [
         {
@@ -105,15 +105,10 @@ window.INTERN_DATA = {
           title: "座学①：EVメンバー各自の詳細な自己紹介＆情報収集術",
           tag: "座学①",
           doc_id: "doc-day1-1",
-          image_url: "slide-info-1.png",
-          details: [
-            "EVメンバー各自の詳細な自己紹介（キャリア背景・投資領域・担当役割）",
-            "シードVCとしての情報収集術（金子剛士さんスライド「効率よく情報を集め、学ぶ方法」全13枚）",
-            "主な情報収集経路（X・Discover・決算資料・書籍・Grok bot・友人スレッド）とインプット作法"
-          ]
+          details: []
         },
         {
-          time: "12:15〜12:30",
+          time: "12:20〜12:30",
           title: "移動",
           tag: "移動",
           details: []
@@ -125,29 +120,23 @@ window.INTERN_DATA = {
           details: []
         },
         {
-          time: "13:45〜14:00",
+          time: "13:45〜13:55",
           title: "移動",
           tag: "移動",
           details: []
         },
         {
           time: "14:00〜15:00",
-          title: "投資先または新規検討先とのMTG",
+          title: "投資先MTG①",
           tag: "実務同席",
           highlight: true,
           details: [
-            "担当：村上さん",
+            "担当：平田さん",
             "実際の面談スタイルを見てもらう"
           ]
         },
         {
-          time: "15:00〜15:15",
-          title: "休憩",
-          tag: "休憩",
-          details: []
-        },
-        {
-          time: "15:15〜16:35",
+          time: "15:00〜16:00",
           title: "座学②：日本を代表するスタートアップ・VC産業とEast Ventures",
           tag: "座学②",
           doc_id: "doc-day1-2",
@@ -158,13 +147,22 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "16:35〜16:45",
+          time: "16:00〜17:00",
+          title: "投資先MTG②",
+          tag: "実務同席",
+          highlight: true,
+          details: [
+            "実際の面談スタイルを見てもらう"
+          ]
+        },
+        {
+          time: "17:00〜17:15",
           title: "休憩",
           tag: "休憩",
           details: []
         },
         {
-          time: "16:45〜17:45",
+          time: "17:15〜18:00",
           title: "座学③：シードVCの実務説明",
           tag: "座学③",
           doc_id: "doc-day1-3",
@@ -176,8 +174,8 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "17:45〜18:00",
-          title: "振り返り／次回プログラムの事前説明",
+          time: "18:00〜18:15",
+          title: "振り返り／Day2の説明",
           tag: "振り返り",
           details: []
         }
@@ -187,7 +185,7 @@ window.INTERN_DATA = {
         "シードVCの情報収集術・インプットスタイルの習得",
         "世界・日本のVC史とEVの投資スタイルの理解"
       ],
-      people: "村上さん、金子剛士さん、EVメンバー陣"
+      people: "平田さん、金子剛士さん、EVメンバー陣"
     },
     
     {
@@ -508,14 +506,32 @@ window.INTERN_DATA = {
       category: "DAY 1｜座学資料①",
       day_label: "12月8日（火）11:15〜12:15",
       title: "EVメンバー各自の詳細な自己紹介＆情報収集術",
-      topics: [
-        "EVメンバー各自の詳細な自己紹介・キャリア背景・投資領域",
-        "シードVCとしての情報収集術（金子剛士さんスライド「効率よく情報を集め、学ぶ方法」全13枚）",
-        "主な情報収集経路（X・Discover・お気に入りサイト・決算資料・書籍・Grok bot・友人スレッド）",
-        "誰をフォローするかで情報の質が決まる／スタートアップに関わるならまず読むべきおすすめ本"
-      ],
+      topics: [],
       embed_url: "",
       file_url: "",
+      slide_decks: [
+        {
+          id: "kaneko",
+          author: "金子 剛士",
+          label: "金子さん",
+          title: "効率よく情報を集め、学ぶ方法",
+          slides: [
+            "slide-info-1.png",
+            "slide-info-2.png",
+            "slide-info-3.png",
+            "slide-info-4.png",
+            "slide-info-5.png",
+            "slide-info-6.png",
+            "slide-info-7.png",
+            "slide-info-8.png",
+            "slide-info-9.png",
+            "slide-info-10.png",
+            "slide-info-11.png",
+            "slide-info-12.png",
+            "slide-info-13.png"
+          ]
+        }
+      ],
       slides: [
         "slide-info-1.png",
         "slide-info-2.png",
@@ -536,7 +552,7 @@ window.INTERN_DATA = {
       id: "doc-day1-2",
       day: 1,
       category: "DAY 1｜座学資料②",
-      day_label: "12月8日（火）15:15〜16:35",
+      day_label: "12月8日（火）15:00〜16:00",
       title: "日本を代表するスタートアップ・VC産業とEast Ventures",
       topics: [
         "世界・日本のスタートアップとVCの歴史・立ち位置",
@@ -552,7 +568,7 @@ window.INTERN_DATA = {
       id: "doc-day1-3",
       day: 1,
       category: "DAY 1｜座学資料③",
-      day_label: "12月8日（火）16:45〜17:45",
+      day_label: "12月8日（火）17:15〜18:00",
       title: "シードVCの実務説明",
       topics: [
         "ソーシング",
