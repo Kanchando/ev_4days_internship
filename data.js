@@ -302,7 +302,7 @@ window.INTERN_DATA = {
         },
         {
           time: "11:30〜12:30",
-          title: "法人設立実習（初期資本政策シミュレーション）",
+          title: "法人設立実習",
           tag: "実践ワーク",
           highlight: true,
           details: [
@@ -333,7 +333,7 @@ window.INTERN_DATA = {
         },
         {
           time: "14:00〜18:00",
-          title: "新規・既存投資先のアポ面談に実際に参加（＠HIVE SHIBUYA）",
+          title: "新規・既存投資先のアポ面談に実際に参加",
           tag: "アポ面談参加",
           highlight: true,
           details: [
@@ -343,7 +343,7 @@ window.INTERN_DATA = {
             "15:00〜16:00｜面談②",
             "16:00〜16:15｜休憩",
             "16:15〜17:15｜面談③",
-            "17:15〜18:00｜振り返り",
+            "17:15〜18:00｜法人設立実習やり残し＆振り返り",
             "※詳細スケジュールは今後確定"
           ]
         }
@@ -391,7 +391,7 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "10:00〜11:15",
+          time: "10:00〜11:00",
           title: "ロープレ④：投資委員会",
           tag: "ロープレ④",
           doc_id: "doc-day4-1",
@@ -405,15 +405,15 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "11:15〜11:30",
-          title: "休憩",
-          tag: "休憩",
+          time: "11:00〜11:30",
+          title: "本郷・創志荘へ移動",
+          tag: "移動",
           details: []
         },
         {
           time: "11:30〜12:00",
-          title: "本郷・創志荘へ移動",
-          tag: "移動",
+          title: "準備",
+          tag: "準備",
           details: []
         },
         {
@@ -433,21 +433,15 @@ window.INTERN_DATA = {
         },
         {
           time: "13:00〜14:00",
-          title: "ランチ／訪問先事前インプット（日本トレカセンター・Meltly）／移動",
-          tag: "事前資料・移動",
-          highlight: true,
-          image_url: "slide-startup-intro-1.png",
-          doc_id: "doc-day4-2",
-          details: [
-            "日本トレカセンター・Meltlyの投資先紹介資料（全7枚）を事前確認",
-            "創志荘イベントの振り返り＆ランチ",
-            "移動中に各社の事業・市場・投資背景をインプット（14:00 日本トレカセンター着）"
-          ]
+          title: "移動／ランチ",
+          tag: "移動・ランチ",
+          details: []
         },
         {
           time: "14:00〜15:00",
           title: "投資先① 日本トレカセンター訪問",
           tag: "投資先訪問①",
+          doc_id: "doc-day4-toreca",
           highlight: true,
           details: [
             "事業説明",
@@ -468,6 +462,7 @@ window.INTERN_DATA = {
           time: "15:30〜16:30",
           title: "投資先② Meltly訪問",
           tag: "投資先訪問②",
+          doc_id: "doc-day4-meltly",
           highlight: true,
           details: [
             "事業説明",
@@ -588,7 +583,7 @@ window.INTERN_DATA = {
       title: "法人設立の基礎（株式会社・資本金・株主構成・機関設計・定款・登記）",
       topics: [
         "株式会社の仕組み・資本金・株主構成・機関設計・定款・登記の基礎",
-        "11:30〜12:30「法人設立実習（初期資本政策シミュレーション）」で使用"
+        "11:30〜12:30「法人設立実習」で使用"
       ],
       embed_url: "",
       file_url: "",
@@ -598,7 +593,7 @@ window.INTERN_DATA = {
       id: "doc-day4-1",
       day: 4,
       category: "DAY 4｜投資委員会資料",
-      day_label: "12月17日（木）10:00〜11:15",
+      day_label: "12月17日（木）10:00〜11:00",
       title: "投資委員会 事前資料（題材：ポイ活事業案）",
       topics: [
         "ポイ活事業案の事業概要・市場性・リスクとリターン整理資料"
@@ -608,25 +603,63 @@ window.INTERN_DATA = {
       slides: []
     },
     {
-      id: "doc-day4-2",
+      id: "doc-day4-toreca",
       day: 4,
-      category: "DAY 4｜投資先事前資料",
-      day_label: "12月17日（木）13:00〜14:00",
-      title: "EAST VENTURES 投資先紹介（日本トレカセンター／Meltly）",
+      category: "DAY 4｜投資先紹介①",
+      day_label: "12月17日（木）14:00〜15:00",
+      title: "EAST VENTURES 投資先紹介：日本トレカセンター",
       topics: [
-        "日本トレカセンター：オンラインオリパ国内No.1、仕入れ・物流、月商約70億円への急成長と世界展開",
-        "Meltly：東大発AIスタートアップ、AIキャラアプリ「Days AI」、月間約19万人利用、シリーズA 5.4億円調達"
+        "オンラインオリパ国内No.1、仕入れ・物流の強み、月商約70億円への急成長と世界展開"
       ],
       embed_url: "",
       file_url: "",
+      slide_decks: [
+        {
+          id: "toreca",
+          author: "日本トレカセンター",
+          title: "EAST VENTURES 投資先紹介",
+          hide_tabs: true,
+          slides: [
+            "slide-toreca-1.png",
+            "slide-toreca-2.png",
+            "slide-toreca-3.png"
+          ]
+        }
+      ],
       slides: [
-        "slide-startup-all-1.png",
-        "slide-startup-all-2.png",
-        "slide-startup-all-3.png",
-        "slide-startup-all-4.png",
-        "slide-startup-all-5.png",
-        "slide-startup-all-6.png",
-        "slide-startup-all-7.png"
+        "slide-toreca-1.png",
+        "slide-toreca-2.png",
+        "slide-toreca-3.png"
+      ]
+    },
+    {
+      id: "doc-day4-meltly",
+      day: 4,
+      category: "DAY 4｜投資先紹介②",
+      day_label: "12月17日（木）15:30〜16:30",
+      title: "EAST VENTURES 投資先紹介：Meltly",
+      topics: [
+        "東大発AIスタートアップ、AIキャラアプリ「Days AI」、月間約19万人利用、シリーズA 5.4億円調達"
+      ],
+      embed_url: "",
+      file_url: "",
+      slide_decks: [
+        {
+          id: "meltly",
+          author: "Meltly",
+          title: "EAST VENTURES 投資先紹介",
+          hide_tabs: true,
+          slides: [
+            "slide-meltly-1.png",
+            "slide-meltly-2.png",
+            "slide-meltly-3.png"
+          ]
+        }
+      ],
+      slides: [
+        "slide-meltly-1.png",
+        "slide-meltly-2.png",
+        "slide-meltly-3.png"
       ]
     }
   ],
@@ -665,7 +698,7 @@ window.INTERN_DATA = {
       id: "visit-soshiso",
       type: "創志荘イベント・パネルディスカッション",
       day_label: "DAY 4｜12/17（木）12:00〜13:00",
-      location: "本郷・創志荘（11:30移動開始）",
+      location: "本郷・創志荘（11:00移動開始）",
       name: "ロールアップ起業家が語る『買って、束ねて、伸ばす』経営",
       image_url: "soshiso-event.png?v=2",
       map_url: "https://maps.app.goo.gl/sSUiYwFtf453LdzM8",

@@ -1042,9 +1042,11 @@
     if (!decks || decks.length === 0) return '';
     const firstDeck = decks[0];
     const total = (firstDeck.slides || []).length;
+    const showTabs = !(decks.length === 1 && firstDeck.hide_tabs);
     return `
       <div class="slide-deck-viewer" data-viewer-id="${escapeHtml(viewerId)}" data-deck-idx="0" data-slide-idx="0">
         <div class="slide-deck-head">
+          ${showTabs ? `
           <div class="slide-deck-tabs" role="tablist" aria-label="資料の担当者切り替え">
             ${decks.map((dk, idx) => `
               <button type="button" class="slide-deck-tab ${idx === 0 ? 'active' : ''}" data-deck-select="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
@@ -1053,6 +1055,7 @@
               </button>
             `).join('')}
           </div>
+          ` : ''}
           <div class="slide-deck-meta">
             <span class="slide-deck-author-name" data-deck-title>${escapeHtml(firstDeck.author)}${firstDeck.title ? `｜${escapeHtml(firstDeck.title)}` : ''}</span>
             <span class="slide-deck-counter" data-slide-counter>1 / ${total}</span>
