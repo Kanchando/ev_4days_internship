@@ -207,8 +207,7 @@
         <div class="cal-card">
           <div class="cal-header">
             <div class="cal-month-wrap">
-              <h2 class="cal-month-title">2026年12月</h2>
-              <span class="cal-month-sub">プログラムカレンダー</span>
+              <h2 class="cal-month-title" style="line-height: 1.2;">2026年<br>12月</h2>
             </div>
             <button type="button" class="cal-toggle-all-btn ${dayFilter === 'all' ? 'active' : ''}" id="cal-toggle-all-btn">
               ${dayFilter === 'all' ? '✓ 全4日間を表示中' : '全4日間をまとめて見る'}
@@ -1104,7 +1103,8 @@
     activeLbOnChange = onChange || null;
 
     if (slideLbAuthor) {
-      slideLbAuthor.textContent = `👤 ${deck.author}${deck.title ? `｜${deck.title}` : ''}`;
+      const lbLabel = [deck.author || deck.label, deck.title].filter(Boolean).join('｜');
+      slideLbAuthor.textContent = lbLabel;
     }
 
     slideLbTrack.style.transition = 'none';
@@ -1199,7 +1199,7 @@
           </div>
           ` : ''}
           <div class="slide-deck-meta">
-            <span class="slide-deck-author-name" data-deck-title>${escapeHtml(firstDeck.author)}${firstDeck.title ? `｜${escapeHtml(firstDeck.title)}` : ''}</span>
+            <span class="slide-deck-author-name" data-deck-title>${escapeHtml([firstDeck.author, firstDeck.title].filter(Boolean).join('｜'))}</span>
             <span class="slide-deck-counter" data-slide-counter>1 / ${total}</span>
           </div>
         </div>
@@ -1297,7 +1297,7 @@
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         if (titleEl) {
-          titleEl.textContent = `${deck.author}${deck.title ? `｜${deck.title}` : ''}`;
+          titleEl.textContent = [deck.author, deck.title].filter(Boolean).join('｜');
         }
         if (trackEl) {
           trackEl.style.transition = 'none';

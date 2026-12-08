@@ -141,7 +141,6 @@ window.INTERN_DATA = {
           tag: "座学②",
           doc_id: "doc-day1-2",
           details: [
-            "担当：平田さん",
             "世界・日本のスタートアップとVCの歴史・立ち位置",
             "日本を代表するスタートアップと日本のVC・産業",
             "East Venturesの歴史・役割・投資スタイル"
@@ -579,7 +578,7 @@ window.INTERN_DATA = {
       slide_decks: [
         {
           id: "hirata-ev-history",
-          author: "平田 智基",
+          author: "",
           label: "平田さん",
           title: "日本を代表するスタートアップ・VC産業とEast Ventures",
           slides: [
