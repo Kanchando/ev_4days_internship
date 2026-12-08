@@ -6,7 +6,7 @@ window.INTERN_DATA = {
     welcome_message: "VC・スタートアップの歴史から、4大ロープレ、DeNAカンファレンス、法人設立実習＆アポ面談同席、創志荘イベント・投資先2社訪問まで、4日間の全スケジュールと資料をまとめたポータルです。",
     duration: "全4日間｜12/8(火)・12/10(木)・12/15(火)・12/17(木)",
     location: "六本木オフィス ／ ベルサール新宿南口 ／ Hive Shibuya ／ 本郷・創志荘 ／ 投資先各社",
-    hours_summary: "DAY 1：10:45〜18:15 ／ DAY 2：9:00〜17:00（17:30〜懇親会） ／ DAY 3：11:00〜18:00 ／ DAY 4：9:00〜18:00",
+    hours_summary: "DAY 1：10:45〜18:00 ／ DAY 2：9:00〜17:00（17:30〜懇親会） ／ DAY 3：11:00〜18:00 ／ DAY 4：9:00〜18:00",
     pillars: [
       {
         keyword: "DAY 1｜12/8 (Tue)",
@@ -77,17 +77,18 @@ window.INTERN_DATA = {
       day_of_month: 8,
       cal_label: ["座学"],
       date: "12月8日（火）",
-      hours: "10:45〜18:15",
+      hours: "10:45〜18:00",
       meeting_time: "10:45 六本木オフィス（ビルの5B）集合",
       title: "座学：VC・スタートアップの歴史とEast Ventures",
       theme: "自己紹介・情報収集術と世界・日本のスタートアップ史、シードVC実務の全体像を掴む",
       badge: "座学＆面談同席",
       badge_type: "lecture",
-      location: "六本木オフィス：ビルの5B（ランチ：ソウルフード巡り①）",
+      location: "六本木オフィス：ビルの5B（ランチ：龍華楼）",
       map_links: [
-        { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" }
+        { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" },
+        { label: "龍華楼（ランチ）", url: "https://maps.app.goo.gl/yWzKSWej93QVfugw7" }
       ],
-      short_desc: "EVメンバー詳細自己紹介＆情報収集術 ／ 投資先MTG①② ／ 世界・日本のVC史 ／ 実務解説",
+      short_desc: "EVメンバー詳細自己紹介＆情報収集術 ／ 世界・日本のVC史 ／ 投資先MTG①② ／ 実務解説",
       summary: "オリエンテーション後、EVメンバー各自の詳細な自己紹介と情報収集術、世界・日本のVC史を学び、実際の面談同席や講義でシードVCの全体像を掴みます。",
       timeline: [
         {
@@ -101,29 +102,36 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "11:15〜12:15",
+          time: "11:15〜11:45",
           title: "座学①：EVメンバー各自の詳細な自己紹介＆情報収集術",
           tag: "座学①",
           doc_id: "doc-day1-1",
           details: []
         },
         {
-          time: "12:20〜12:30",
+          time: "11:45〜12:00",
           title: "移動",
           tag: "移動",
           details: []
         },
         {
-          time: "12:30〜13:45",
-          title: "ランチ：ソウルフード巡り①",
+          time: "12:00〜12:45",
+          title: "ソウルフード「龍華楼」",
           tag: "ランチ",
+          map_url: "https://maps.app.goo.gl/yWzKSWej93QVfugw7",
+          map_label: "龍華楼（Googleマップ）",
           details: []
         },
         {
-          time: "13:45〜13:55",
-          title: "移動",
-          tag: "移動",
-          details: []
+          time: "12:45〜13:45",
+          title: "座学②：日本を代表するスタートアップ・VC産業とEast Ventures",
+          tag: "座学②",
+          doc_id: "doc-day1-2",
+          details: [
+            "世界・日本のスタートアップとVCの歴史・立ち位置",
+            "日本を代表するスタートアップと日本のVC・産業",
+            "East Venturesの歴史・役割・投資スタイル"
+          ]
         },
         {
           time: "14:00〜15:00",
@@ -136,14 +144,15 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "15:00〜16:00",
-          title: "座学②：日本を代表するスタートアップ・VC産業とEast Ventures",
-          tag: "座学②",
-          doc_id: "doc-day1-2",
+          time: "15:15〜16:00",
+          title: "座学③：シードVCの実務説明",
+          tag: "座学③",
+          doc_id: "doc-day1-3",
           details: [
-            "世界・日本のスタートアップとVCの歴史・立ち位置",
-            "日本を代表するスタートアップと日本のVC・産業",
-            "East Venturesの歴史・役割・投資スタイル"
+            "ソーシング",
+            "投資判断",
+            "投資後支援",
+            "次回ラウンド支援"
           ]
         },
         {
@@ -157,26 +166,8 @@ window.INTERN_DATA = {
           ]
         },
         {
-          time: "17:00〜17:15",
-          title: "休憩",
-          tag: "休憩",
-          details: []
-        },
-        {
-          time: "17:15〜18:00",
-          title: "座学③：シードVCの実務説明",
-          tag: "座学③",
-          doc_id: "doc-day1-3",
-          details: [
-            "ソーシング",
-            "投資判断",
-            "投資後支援",
-            "次回ラウンド支援"
-          ]
-        },
-        {
-          time: "18:00〜18:15",
-          title: "振り返り／Day2の説明",
+          time: "17:00〜18:00",
+          title: "振り返り",
           tag: "振り返り",
           details: []
         }
@@ -500,7 +491,7 @@ window.INTERN_DATA = {
       id: "doc-day1-1",
       day: 1,
       category: "DAY 1｜座学資料①",
-      day_label: "12月8日（火）11:15〜12:15",
+      day_label: "12月8日（火）11:15〜11:45",
       title: "EVメンバー各自の詳細な自己紹介＆情報収集術",
       topics: [],
       embed_url: "",
@@ -579,7 +570,7 @@ window.INTERN_DATA = {
       id: "doc-day1-2",
       day: 1,
       category: "DAY 1｜座学資料②",
-      day_label: "12月8日（火）15:00〜16:00",
+      day_label: "12月8日（火）12:45〜13:45",
       title: "日本を代表するスタートアップ・VC産業とEast Ventures",
       topics: [
         "世界・日本のスタートアップとVCの歴史・立ち位置",
@@ -629,7 +620,7 @@ window.INTERN_DATA = {
       id: "doc-day1-3",
       day: 1,
       category: "DAY 1｜座学資料③",
-      day_label: "12月8日（火）17:15〜18:00",
+      day_label: "12月8日（火）15:15〜16:00",
       title: "シードVCの実務説明",
       topics: [
         "ソーシング",

@@ -319,6 +319,16 @@
                           ${slot.tag ? `<span class="detail-block-tag">${escapeHtml(slot.tag)}</span>` : ''}
                         </div>
                         <div class="detail-block-title">${escapeHtml(slot.title)}</div>
+                        ${slot.map_url ? `
+                          <div style="margin: 7px 0 2px;">
+                            <a href="${escapeHtml(slot.map_url)}" target="_blank" rel="noopener noreferrer"
+                               class="venue-map-chip" onclick="event.stopPropagation();">
+                              <span>📍</span>
+                              <span>${escapeHtml(slot.map_label || 'Googleマップを開く')}</span>
+                              <span class="venue-ext">↗</span>
+                            </a>
+                          </div>
+                        ` : ''}
                         ${slotMembers.length > 0 ? `
                           <div class="slot-member-row">
                             ${slotMembers.map(m => `
