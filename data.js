@@ -528,6 +528,38 @@ window.INTERN_DATA = {
           ]
         },
         {
+          id: "ev-history",
+          author: "East Ventures",
+          label: "VC・EV史",
+          title: "日本を代表するスタートアップ・VC産業とEast Ventures",
+          slides: [
+            "slide-ev-history-1.png",
+            "slide-ev-history-2.png",
+            "slide-ev-history-3.png",
+            "slide-ev-history-4.png",
+            "slide-ev-history-5.png",
+            "slide-ev-history-6.png",
+            "slide-ev-history-7.png",
+            "slide-ev-history-8.png",
+            "slide-ev-history-9.png",
+            "slide-ev-history-10.png",
+            "slide-ev-history-11.png",
+            "slide-ev-history-12.png",
+            "slide-ev-history-13.png",
+            "slide-ev-history-14.png",
+            "slide-ev-history-15.png",
+            "slide-ev-history-16.png",
+            "slide-ev-history-17.png",
+            "slide-ev-history-18.png",
+            "slide-ev-history-19.png",
+            "slide-ev-history-20.png",
+            "slide-ev-history-21.png",
+            "slide-ev-history-22.png",
+            "slide-ev-history-23.png",
+            "slide-ev-history-24.png"
+          ]
+        },
+        {
           id: "kando",
           author: "神門 崇晶",
           label: "神門さん",
