@@ -528,6 +528,20 @@ window.INTERN_DATA = {
           ]
         },
         {
+          id: "hirata",
+          author: "平田 智基",
+          label: "平田さん",
+          title: "情報収集Tips",
+          slides: [
+            "slide-hirata-info-1.png",
+            "slide-hirata-info-2.png",
+            "slide-hirata-info-3.png",
+            "slide-hirata-info-4.png",
+            "slide-hirata-info-5.png",
+            "slide-hirata-info-6.png"
+          ]
+        },
+        {
           id: "kando",
           author: "神門 崇晶",
           label: "神門さん",
