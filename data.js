@@ -629,6 +629,32 @@ window.INTERN_DATA = {
       ],
       embed_url: "",
       file_url: "",
+      slide_decks: [
+        {
+          id: "murakami-seed-vc",
+          author: "",
+          label: "村上さん",
+          title: "シードVCとファンドビジネスの実務",
+          slides: [
+            "slide-seed-vc-1.png",
+            "slide-seed-vc-2.png",
+            "slide-seed-vc-3.png",
+            "slide-seed-vc-4.png",
+            "slide-seed-vc-5.png",
+            "slide-seed-vc-6.png",
+            "slide-seed-vc-7.png",
+            "slide-seed-vc-8.png",
+            "slide-seed-vc-9.png",
+            "slide-seed-vc-10.png",
+            "slide-seed-vc-11.png",
+            "slide-seed-vc-12.png",
+            "slide-seed-vc-13.png",
+            "slide-seed-vc-14.png",
+            "slide-seed-vc-15.png",
+            "slide-seed-vc-16.png"
+          ]
+        }
+      ],
       slides: []
     },
     {
