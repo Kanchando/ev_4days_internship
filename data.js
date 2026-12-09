@@ -15,13 +15,13 @@ window.INTERN_DATA = {
       },
       {
         keyword: "DAY 2｜12/10 (Thu)",
-        title: "ロープレ＆DeNAカンファレンス",
-        description: "午前は「新規投資面談」「既存投資先支援」の2大ロープレを実施（11:00まで）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」（a16z、南場さん、佐俣アンリさん等登壇）に全員で参加します。"
+        title: "法人設立＆DeNAカンファレンス",
+        description: "午前は法人設立の基礎・初期資本政策シミュレーションを実習（11:00まで）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」（a16z、南場さん、佐俣アンリさん等登壇）に全員で参加します。"
       },
       {
         keyword: "DAY 3｜12/15 (Tue)",
-        title: "法人設立＆アポ面談同席（HIVE SHIBUYA）",
-        description: "HIVE SHIBUYAにて、午前は株式会社の設立基礎（定款・登記）と初期資本政策シミュレーションを実習。午後は14:00〜18:00の大枠で、新規・既存投資先との実際のアポ面談に同席・参加します（詳細は順次確定）。"
+        title: "ロープレ＆アポ面談同席（HIVE SHIBUYA）",
+        description: "HIVE SHIBUYAにて、午前は新規投資面談・既存投資先支援の2大ロープレを実施。午後は14:00〜18:00の大枠で、新規・既存投資先との実際のアポ面談に同席・参加します（詳細は順次確定）。"
       },
       {
         keyword: "DAY 4｜12/17 (Thu)",
@@ -184,42 +184,45 @@ window.INTERN_DATA = {
       day: 2,
       day_code: "DAY 2",
       day_of_month: 10,
-      cal_label: ["ロープレ", "DeNA"],
+      cal_label: ["法人設立", "DeNA"],
       date: "12月10日（木）",
       hours: "9:00〜17:00（17:30〜懇親会）",
       meeting_time: "9:00 六本木オフィス（ビルの5B）集合",
-      title: "ロープレ＆DeNAカンファレンス：新規投資面談・既存先支援・DeNA Delight Conference",
-      theme: "午前は新規投資・既存投資先支援の2大面談ロープレ、午後は「DeNA Delight Conference with Startups」に参加",
-      badge: "ロープレ＆DeNAイベント",
+      title: "法人設立＆DeNAカンファレンス：設立基礎・実習・DeNA Delight Conference",
+      theme: "午前は法人設立の基礎・初期資本政策シミュレーション実習、午後は「DeNA Delight Conference with Startups」に参加",
+      badge: "法人設立＆DeNAイベント",
       badge_type: "work",
       location: "六本木オフィス（ビルの5B）→ ベルサール新宿南口",
       map_links: [
         { label: "六本木オフィス（ビルの5B）", url: "https://maps.app.goo.gl/gnCPiVB9PV8LzzU79" },
         { label: "ベルサール新宿南口", url: "https://www.google.com/maps/search/?api=1&query=%E3%83%99%E3%83%AB%E3%82%B5%E3%83%BC%E3%83%AB%E6%96%B0%E5%AE%BF%E5%8D%97%E5%8F%A3" }
       ],
-      short_desc: "ロープレ①新規投資面談 ／ ロープレ②既存投資先支援（11:00まで） ／ DeNA Delight Conference参加（12:35〜）",
-      summary: "午前は新規投資面談・既存投資先支援の2大ロープレを実施（11:00終了）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」に全員で参加します。",
+      short_desc: "法人設立の基礎 ／ 法人設立実習（11:00まで） ／ DeNA Delight Conference参加（12:35〜）",
+      summary: "午前は株式会社の設立基礎（定款・登記）と初期資本政策シミュレーションを実習（11:00終了）。午後はベルサール新宿南口へ移動し、「DeNA Delight Conference with Startups」に全員で参加します。",
       timeline: [
         {
           time: "9:00〜10:00",
-          title: "集合／ロープレ①：新規投資面談",
-          tag: "ロープレ①",
-          highlight: true,
+          title: "集合／法人設立の基礎",
+          tag: "座学",
+          doc_id: "doc-day3-1",
           details: [
-            "面談はどう進むのか",
-            "事業、市場、チームなどのQ&A",
-            "投資判断に必要な論点の整理"
+            "株式会社の仕組み",
+            "資本金",
+            "株主構成",
+            "機関設計",
+            "定款",
+            "登記"
           ]
         },
         {
           time: "10:00〜11:00",
-          title: "ロープレ②：既存投資先支援",
-          tag: "ロープレ②",
+          title: "法人設立実習",
+          tag: "実践ワーク",
           highlight: true,
           details: [
-            "投資後の事業進捗確認",
-            "経営課題の整理",
-            "次回ラウンドに向けた支援"
+            "会社名、事業内容、所在地、資本金、発起人の決定",
+            "株主構成、機関設計、定款主要項目の検討",
+            "初期資本政策の簡易シミュレーション"
           ]
         },
         {
@@ -254,7 +257,7 @@ window.INTERN_DATA = {
         }
       ],
       key_outputs: [
-        "新規投資面談・既存投資先支援ロープレの実践と振り返り",
+        "仮想企業の定款主要項目・機関設計・株主構成案と初期資本政策シミュレーション",
         "国内トップスタートアップ・VC（a16z・ANRI・メルカリ・ミラティブ・newmo等）の最新経営・投資トレンド体感"
       ],
       people: "EVメンター陣 ／ DeNAカンファレンス登壇陣"
@@ -263,44 +266,41 @@ window.INTERN_DATA = {
       day: 3,
       day_code: "DAY 3",
       day_of_month: 15,
-      cal_label: ["法人設立", "面談"],
+      cal_label: ["ロープレ", "面談"],
       date: "12月15日（火）",
       hours: "11:00〜18:00",
       meeting_time: "11:00 HIVE SHIBUYA（Magnet 3F＆4F）集合",
-      title: "法人設立実習＆アポ面談同席（HIVE SHIBUYA）",
-      theme: "午前は法人設立の基礎・初期資本政策シミュレーション実習、午後は新規・既存投資先とのリアルアポ面談に同席",
-      badge: "法人設立＆面談参加",
+      title: "ロープレ＆アポ面談同席（HIVE SHIBUYA）",
+      theme: "午前は新規投資面談・既存投資先支援の2大ロープレ、午後は新規・既存投資先とのリアルアポ面談に同席",
+      badge: "ロープレ＆面談参加",
       badge_type: "milestone",
       location: "HIVE SHIBUYA：Magnet 3F＆4F",
       map_links: [
         { label: "HIVE SHIBUYA（Magnet 3F＆4F）", url: "https://maps.app.goo.gl/DkVZoddnvBk5gi2W8" }
       ],
-      short_desc: "11:00集合 ／ 法人設立の基礎・初期資本政策実習 ／ 14:00〜18:00 新規・既存投資先のアポ面談に実際に参加",
-      summary: "HIVE SHIBUYAにて、午前は株式会社の設立基礎（定款・登記）と初期資本政策シミュレーションを実習。午後は14:00〜18:00の大枠で新規・既存投資先との実際のアポ面談に同席・参加します（面談の詳細は順次確定）。",
+      short_desc: "11:00集合 ／ ロープレ①新規投資面談・②既存投資先支援 ／ 14:00〜18:00 新規・既存投資先のアポ面談に実際に参加",
+      summary: "HIVE SHIBUYAにて、午前は新規投資面談・既存投資先支援の2大ロープレを実施。午後は14:00〜18:00の大枠で新規・既存投資先との実際のアポ面談に同席・参加します（面談の詳細は順次確定）。",
       timeline: [
         {
           time: "11:00〜11:30",
-          title: "集合／法人設立の基礎",
-          tag: "座学",
-          doc_id: "doc-day3-1",
+          title: "集合／ロープレ①：新規投資面談",
+          tag: "ロープレ①",
+          highlight: true,
           details: [
-            "株式会社の仕組み",
-            "資本金",
-            "株主構成",
-            "機関設計",
-            "定款",
-            "登記"
+            "面談はどう進むのか",
+            "事業、市場、チームなどのQ&A",
+            "投資判断に必要な論点の整理"
           ]
         },
         {
           time: "11:30〜12:30",
-          title: "法人設立実習",
-          tag: "実践ワーク",
+          title: "ロープレ②：既存投資先支援",
+          tag: "ロープレ②",
           highlight: true,
           details: [
-            "会社名、事業内容、所在地、資本金、発起人の決定",
-            "株主構成、機関設計、定款主要項目の検討",
-            "初期資本政策の簡易シミュレーション"
+            "投資後の事業進捗確認",
+            "経営課題の整理",
+            "次回ラウンドに向けた支援"
           ]
         },
         {
@@ -341,8 +341,7 @@ window.INTERN_DATA = {
         }
       ],
       key_outputs: [
-        "仮想企業の定款主要項目・機関設計・株主構成案",
-        "初期資本政策の簡易シミュレーションシート",
+        "新規投資面談・既存投資先支援ロープレの実践と振り返り",
         "新規・既存投資先とのリアルなアポ面談への同席・体感"
       ],
       people: "EV投資担当メンバー"
@@ -634,13 +633,13 @@ window.INTERN_DATA = {
     },
     {
       id: "doc-day3-1",
-      day: 3,
-      category: "DAY 3｜座学資料",
-      day_label: "12月15日（火）11:00〜11:30",
+      day: 2,
+      category: "DAY 2｜座学資料",
+      day_label: "12月10日（木）9:00〜10:00",
       title: "法人設立の基礎（株式会社・資本金・株主構成・機関設計・定款・登記）",
       topics: [
         "株式会社の仕組み・資本金・株主構成・機関設計・定款・登記の基礎",
-        "11:30〜12:30「法人設立実習」で使用"
+        "10:00〜11:00「法人設立実習」で使用"
       ],
       embed_url: "",
       file_url: "",
