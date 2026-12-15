@@ -348,7 +348,7 @@
                         ` : '')}
                         ${slot.details && slot.details.length > 0 ? `
                           <ul class="detail-block-summary-list" style="margin-bottom: 0;">
-                            ${slot.details.map(det => `<li>${escapeHtml(det)}</li>`).join('')}
+                            ${slot.details.map(det => `<li>${linkifyHtml(det)}</li>`).join('')}
                           </ul>
                         ` : ''}
                         ${slot.doc_id ? `
@@ -1419,6 +1419,13 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
+  }
+
+  function linkifyHtml(str) {
+    return escapeHtml(str).replace(
+      /(https?:\/\/[^\s<>"'）)、。]+)/g,
+      '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" style="color: var(--ev-blue); text-decoration: underline; word-break: break-all;">$1</a>'
+    );
   }
 
   // 初回描画

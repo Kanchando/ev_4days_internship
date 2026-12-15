@@ -328,6 +328,7 @@ window.INTERN_DATA = {
           title: "投資先MTG①：株式会社zokujin（Zidea）",
           tag: "実務同席",
           highlight: true,
+          doc_id: "doc-day3-zokujin",
           details: [
             "担当：村上さん、神門さん",
             "概要：AI動画広告ジェネレーター「Zidea」（https://zokujin.zidea.ai）や予想アプリ「YORON」等を開発・運営",
@@ -698,6 +699,37 @@ window.INTERN_DATA = {
       embed_url: "",
       file_url: "",
       slides: []
+    },
+    {
+      id: "doc-day3-zokujin",
+      day: 3,
+      category: "DAY 3｜投資先MTG①",
+      day_label: "12月15日（火）14:00〜15:00",
+      title: "株式会社zokujin（Zidea）事業概要",
+      topics: [
+        "AI動画広告ジェネレーター「Zidea」（https://zokujin.zidea.ai）および予想アプリ「YORON」を開発・運営",
+        "代表取締役：渡邉 裕太 氏 ／ 相談内容：次回資金調達に向けて"
+      ],
+      embed_url: "",
+      file_url: "https://zokujin.zidea.ai",
+      slide_decks: [
+        {
+          id: "zokujin",
+          author: "株式会社zokujin",
+          title: "Zidea 事業概要",
+          hide_tabs: true,
+          slides: [
+            "slide-zokujin-1.png",
+            "slide-zokujin-2.png",
+            "slide-zokujin-3.png"
+          ]
+        }
+      ],
+      slides: [
+        "slide-zokujin-1.png",
+        "slide-zokujin-2.png",
+        "slide-zokujin-3.png"
+      ]
     },
     {
       id: "doc-day4-1",
