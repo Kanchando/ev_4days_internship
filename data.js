@@ -440,6 +440,7 @@ window.INTERN_DATA = {
           time: "12:00〜13:00",
           title: "創志荘イベント／パネルディスカッション",
           tag: "創志荘イベント",
+          doc_id: "doc-day4-soshiso-aikeiei",
           highlight: true,
           image_url: "soshiso-event.png",
           details: [
@@ -745,6 +746,62 @@ window.INTERN_DATA = {
       slides: []
     },
     {
+      id: "doc-day4-soshiso-aikeiei",
+      day: 4,
+      category: "DAY 4｜創志荘イベント登壇社",
+      day_label: "12月17日（木）12:00〜13:00",
+      title: "AI経営技研株式会社 Pitch Deck（登壇：深澤 雄太 氏）",
+      topics: [
+        "ソフトウェア産業（VMS・SI・BPO）における事業投資・事業承継とAI駆動での事業価値最大化"
+      ],
+      embed_url: "",
+      file_url: "",
+      slide_decks: [
+        {
+          id: "aikeiei",
+          author: "AI経営技研株式会社",
+          title: "Pitch Deck（登壇：深澤 雄太 氏）",
+          hide_tabs: true,
+          slides: [
+            "slide-aikeiei-1.png",
+            "slide-aikeiei-2.png",
+            "slide-aikeiei-3.png",
+            "slide-aikeiei-4.png",
+            "slide-aikeiei-5.png",
+            "slide-aikeiei-6.png",
+            "slide-aikeiei-7.png",
+            "slide-aikeiei-8.png",
+            "slide-aikeiei-9.png",
+            "slide-aikeiei-10.png",
+            "slide-aikeiei-11.png",
+            "slide-aikeiei-12.png",
+            "slide-aikeiei-13.png",
+            "slide-aikeiei-14.png",
+            "slide-aikeiei-15.png",
+            "slide-aikeiei-16.png",
+            "slide-aikeiei-17.png",
+            "slide-aikeiei-18.png",
+            "slide-aikeiei-19.png",
+            "slide-aikeiei-20.png",
+            "slide-aikeiei-21.png",
+            "slide-aikeiei-22.png",
+            "slide-aikeiei-23.png",
+            "slide-aikeiei-24.png",
+            "slide-aikeiei-25.png",
+            "slide-aikeiei-26.png",
+            "slide-aikeiei-27.png",
+            "slide-aikeiei-28.png",
+            "slide-aikeiei-29.png",
+            "slide-aikeiei-30.png",
+            "slide-aikeiei-31.png",
+            "slide-aikeiei-32.png",
+            "slide-aikeiei-33.png"
+          ]
+        }
+      ],
+      slides: []
+    },
+    {
       id: "doc-day4-toreca",
       day: 4,
       category: "DAY 4｜投資先紹介①",
@@ -839,6 +896,7 @@ window.INTERN_DATA = {
     {
       id: "visit-soshiso",
       type: "創志荘イベント・パネルディスカッション",
+      doc_id: "doc-day4-soshiso-aikeiei",
       day_label: "DAY 4｜12/17（木）12:00〜13:00",
       location: "本郷・創志荘（11:00移動開始）",
       name: "ロールアップ起業家が語る『買って、束ねて、伸ばす』経営",

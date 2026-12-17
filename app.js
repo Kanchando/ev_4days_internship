@@ -340,12 +340,13 @@
                             `).join('')}
                           </div>
                         ` : ''}
-                        ${linkedDoc && linkedDoc.slide_decks && linkedDoc.slide_decks.length > 0 ? renderSlideDeckViewerHtml(linkedDoc.slide_decks, `agenda-${day.day}-${slot.doc_id}`) : (slot.image_url ? `
+                        ${slot.image_url ? `
                           <div class="zoomable-img-wrap" data-zoom-src="${escapeHtml(slot.image_url)}" data-zoom-alt="${escapeHtml(slot.title)}" style="margin: 10px 0;">
                             <img src="${escapeHtml(slot.image_url)}" alt="${escapeHtml(slot.title)}" style="width: 100%; height: auto; display: block; border-radius: 8px;">
                             <span class="zoomable-img-badge">🔍 クリックして拡大</span>
                           </div>
-                        ` : '')}
+                        ` : ''}
+                        ${linkedDoc && linkedDoc.slide_decks && linkedDoc.slide_decks.length > 0 ? renderSlideDeckViewerHtml(linkedDoc.slide_decks, `agenda-${day.day}-${slot.doc_id}`) : ''}
                         ${slot.details && slot.details.length > 0 ? `
                           <ul class="detail-block-summary-list" style="margin-bottom: 0;">
                             ${slot.details.map(det => `<li>${linkifyHtml(det)}</li>`).join('')}
@@ -623,6 +624,7 @@
       <!-- 各訪問先・イベントカード -->
       ${DATA.visits.map(v => {
         const extraClass = v.id === 'visit-soshiso' ? 'soshiso' : '';
+        const linkedVisitDoc = v.doc_id ? DATA.workshops.find(w => w.id === v.doc_id) : null;
         return `
           <article class="visit-card ${extraClass}" id="${v.id}" style="cursor: default;">
             <div class="study-step-header">
@@ -699,6 +701,8 @@
               </div>
             ` : ''}
 
+            ${linkedVisitDoc && linkedVisitDoc.slide_decks && linkedVisitDoc.slide_decks.length > 0 ? renderSlideDeckViewerHtml(linkedVisitDoc.slide_decks, `visit-${v.id}-${linkedVisitDoc.id}`) : ''}
+
             ${v.embed_url ? `
               <div style="margin: 10px 0; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); aspect-ratio: 16 / 9; background: var(--soft);">
                 <iframe src="${escapeHtml(v.embed_url)}" style="width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
@@ -739,6 +743,9 @@
         openLightbox(wrap.getAttribute('data-zoom-src'), wrap.getAttribute('data-zoom-alt'));
       });
     });
+
+    // スライドデッキビューアの初期化
+    bindSlideDeckViewers(app);
   }
 
   // =========================================================================
